@@ -119,12 +119,14 @@ function evBrief(o){var d=typeof ED!=='undefined'&&ED[o.id];if(!d)return '';
   var h=kv([['地点',d.p],['参与',d.w]]);
   if(d.s)h+='<div class="sides">'+d.s.map(function(x){return '<div class="side"><b>'+x[0]+'</b>'+kv([['指挥',x[1]],['兵力',x[2]],['损失',x[3]]])+'</div>'}).join('')+'</div>';
   return h?'<section><h3>要览</h3>'+h+'</section>':''}
+// 人物履历要览：出生、学历、军衔与要职、结局，见 js/data/people_details.js
+function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h=kv([['出生',d.b],['学历',d.s],['军衔与要职',d.k],['结局',d.f]]);return h?'<section><h3>履历要览</h3>'+h+'</section>':''}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec('结果',d.r)+sec('影响',d.c):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(sel.t==='p'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
-    h+=sec('简介',[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+sec('性格',o.c)+anec(o);
+    h+=sec('简介',[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec('性格',o.c)+anec(o);
     if(Q[o.id])h+='<section><h3>言论</h3><div class="qs">'+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
     h+='<section><h3>经历</h3><ol class="exp">'+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
     h+=rows('相关事件','e',l.e)+rows('相关舰船','s',l.s)+rows('相关部队','u',l.u)+rows('相关装备','w',l.w);
