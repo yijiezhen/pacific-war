@@ -125,6 +125,9 @@ function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h
 function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([['编成',d.f],['驻地',d.h],['历任主官',d.k],['编制',d.x],['结局',d.e]]);return h?'<section><h3>部队要览</h3>'+h+'</section>':''}
 // 舰船要览：建造、性能、舰长、残骸与纪念，见 js/data/ship_details.js
 function sBrief(o){var d=typeof SD!=='undefined'&&SD[o.id];if(!d)return '';var h=kv([['建造',d.b],['性能',d.d],['舰长',d.k],['残骸与纪念',d.w]]);return h?'<section><h3>舰船要览</h3>'+h+'</section>':''}
+// 详细战斗经过：BA[id] = [[时间, 阶段标题, [段落…]], …]；段落里可写 {p:id|文字}、{s:id|文字}、{u:id|文字}、{e:id|文字} 链接到条目
+function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
+function baBlock(a){return '<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>'+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec('结果',d.r)+sec('影响',d.c):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
@@ -139,7 +142,8 @@ function renderDetail(){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill evp">事件</span><span>'+o.d+'</span></div></div>';
     h+=locBlock(o.id);
     h+=sec('概要',o.s)+evBrief(o);
-    if(C[o.id])h+='<section><h3>经过</h3><ol class="steps">'+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
+    if(typeof BA!=='undefined'&&BA[o.id])h+=baBlock(BA[o.id]);
+    else if(C[o.id])h+='<section><h3>经过</h3><ol class="steps">'+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
     h+=evAfter(o);
     h+=anec(o);
     h+=rows('相关人物','p',l.p)+rows('参战舰船','s',l.s)+rows('参战部队','u',l.u)+rows('相关装备','w',l.w);
@@ -164,7 +168,7 @@ function renderLists(){
   $('#legend').innerHTML='<span><span class="dot jn"></span>人物（按阵营着色）</span><span><span class="dia"></span>事件</span><span><span class="shp jn"></span>舰船</span><span><span class="sq ja"></span>部队</span><span><span class="tri us"></span>装备</span>';
   $('#pf').innerHTML='<button data-g="all" aria-pressed="'+(pfil==='all')+'">全部 '+P.length+'</button>'+ORDER.map(function(g){var c=P.filter(function(a){return a[2]===g}).length;return '<button data-g="'+g+'" aria-pressed="'+(pfil===g)+'">'+G[g]+' '+c+'</button>'}).join('');
   $('#plist').innerHTML=ORDER.filter(function(g){return pfil==='all'||pfil===g}).map(function(g){return grp(G[g],g,P.filter(function(a){return a[2]===g}).map(function(a){return PM[a[0]]}))}).join('');
-  $('#elist').innerHTML=E.map(function(a){return '<button data-t="e" data-id="'+a[0]+'"><time>'+a[3]+(C[a[0]]?' · 有详细经过':'')+'</time><b>'+a[2]+'</b><span>'+a[4]+'</span></button>'}).join('');
+  $('#elist').innerHTML=E.map(function(a){return '<button data-t="e" data-id="'+a[0]+'"><time>'+a[3]+(typeof BA!=='undefined'&&BA[a[0]]?' · 详细战斗经过':C[a[0]]?' · 有详细经过':'')+'</time><b>'+a[2]+'</b><span>'+a[4]+'</span></button>'}).join('');
   $('#slist').innerHTML=['j','u','b','c'].map(function(nt){var all=S.filter(function(a){return a[2]===nt}).map(function(a){return SM[a[0]]});
     var kinds=[['航空母舰',function(o){return /航空母舰/.test(o.k)}],['战列舰、铁甲舰',function(o){return /战列|铁甲|海防/.test(o.k)}],['重巡洋舰',function(o){return /重巡/.test(o.k)}],['轻巡洋舰及早期巡洋舰',function(o){return /轻巡|练习巡|^巡洋舰$/.test(o.k)}],['驱逐舰',function(o){return /驱逐/.test(o.k)&&!/舰级/.test(o.k)}],['驱逐舰各舰级',function(o){return /舰级/.test(o.k)}],['潜艇',function(o){return /潜水/.test(o.k)}]];
     return kinds.map(function(k){return grp(NAT[nt][0]+' · '+k[0],NAT[nt][1],all.filter(k[1]))}).join('')}).join('');
@@ -214,8 +218,9 @@ function go(t,id,nopush){
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
 }
 document.addEventListener('click',function(ev){
+  var ba=ev.target.closest('.baall');if(ba){var ds=ba.closest('.ba').querySelectorAll('details'),op=ba.textContent==='全部展开';ds.forEach(function(d){d.open=op});ba.textContent=op?'全部收起':'全部展开';return}
   var el=ev.target.closest('[data-t][data-id]');
-  if(el){go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
+  if(el){if(el.tagName==='A')ev.preventDefault();go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
   var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return}
   var mb=ev.target.closest('#mf button');if(mb){mper=mb.dataset.p;renderMap();return}
   var fb=ev.target.closest('#pf button');if(fb){pfil=fb.dataset.g;renderLists();return}
