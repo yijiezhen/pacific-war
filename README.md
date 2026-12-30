@@ -27,6 +27,7 @@ js/data/
   relations.js        人物关系 R
   events.js           事件 E、事件经过 C
   event_details.js    事件要览 ED（地点、交战各方、结果、影响）
+  battle_accounts.js  战斗详细经过 BA（分阶段，替代 C 里该战的简要经过）
   ships.js            舰船 S、舰只所属部队 SU
   ship_details.js     舰船要览 SD
   units.js            部队 U
@@ -44,6 +45,7 @@ js/data/
 - 加人物：在 `people.js` 里照字段顺序加一行，id 用小写拼音或英文。
 - 加关系：在 `relations.js` 里加 `["人物a", "人物b", "说明"]`。
 - 加事件：在 `events.js` 的 `E` 里加一行，写在哪里都行，页面会按时间排序；要上地图，再在 `map.js` 的 `LL` 里加经纬度。
+- 写战斗经过：在 `battle_accounts.js` 的 `BA` 里加 `"事件id": [["时间", "阶段标题", ["段落", …]], …]`；段落里可以写 `{p:人物id|文字}`、`{s:舰船id|文字}`、`{u:部队id|文字}`、`{e:事件id|文字}`，页面会显示为链接。
 - 舰船、部队、装备里，关联写成 `"id|说明"`，指向事件或人物的 id。
 
 ## 本地运行
