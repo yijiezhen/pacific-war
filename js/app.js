@@ -113,6 +113,13 @@ function mergeExp(o){var a=BKX[o.id];if(!a)return o.x;
     out.splice(pos,0,e)}
   return out.map(function(e){return e.t})}
 function sec(t,body){return body?'<section><h3>'+t+'</h3><p>'+body+'</p></section>':''}
+// 事件要览：地点、交战各方（指挥、兵力、损失）、结果、影响，见 js/data/event_details.js
+function kv(rows){rows=rows.filter(function(r){return r[1]});return rows.length?'<dl class="kv">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>':''}
+function evBrief(o){var d=typeof ED!=='undefined'&&ED[o.id];if(!d)return '';
+  var h=kv([['地点',d.p],['参与',d.w]]);
+  if(d.s)h+='<div class="sides">'+d.s.map(function(x){return '<div class="side"><b>'+x[0]+'</b>'+kv([['指挥',x[1]],['兵力',x[2]],['损失',x[3]]])+'</div>'}).join('')+'</div>';
+  return h?'<section><h3>要览</h3>'+h+'</section>':''}
+function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec('结果',d.r)+sec('影响',d.c):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(sel.t==='p'){
@@ -125,8 +132,9 @@ function renderDetail(){
   }else if(sel.t==='e'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill evp">事件</span><span>'+o.d+'</span></div></div>';
     h+=locBlock(o.id);
-    h+=sec('概要',o.s);
+    h+=sec('概要',o.s)+evBrief(o);
     if(C[o.id])h+='<section><h3>经过</h3><ol class="steps">'+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
+    h+=evAfter(o);
     h+=anec(o);
     h+=rows('相关人物','p',l.p)+rows('参战舰船','s',l.s)+rows('参战部队','u',l.u)+rows('相关装备','w',l.w);
   }else if(sel.t==='s'){
