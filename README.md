@@ -1,0 +1,65 @@
+# 太平洋战争人物图谱
+
+1931–1945，从九一八到密苏里号。这是阅读青梅煮酒《太平洋战争》时用的对照索引，另含明治以来的背景：点人物、事件、舰船、装备或部队，就能看到与之相连的人和事。
+
+[English](README_EN.md)
+
+## 内容
+
+- **人物** 275 位：简介、性格、经历、轶事、言论（译文大意）
+- **事件** 136 个：概要、经过、参与者，按时间排列，并标在地图上
+- **舰船** 107 艘、**部队** 116 支、**装备** 31 种
+- **职位历任表**、人物关系图、分时期的事件地图
+
+内容是依据通行史料整理的概要，并非原书摘录；部分事实取自原书，只取事实、另行转述。仓库里不含原书文本。
+
+## 目录结构
+
+```
+index.html            页面骨架
+css/style.css         样式
+js/app.js             页面逻辑：建立索引，渲染图谱、列表、地图和档案卡
+js/data/
+  groups.js           阵营代码 G
+  people.js           人物 P
+  people_extra.js     生平补记 M、言论 Q、补充经历 BKX（及排序提示 BKH、去重 BKD）
+  relations.js        人物关系 R
+  events.js           事件 E、事件经过 C
+  ships.js            舰船 S、舰只所属部队 SU
+  units.js            部队 U
+  weapons.js          装备 W
+  offices.js          职位历任 O
+  anecdotes.js        轶事 X（键为 类型:id，如 p:yamamoto、s:akagi）
+  map.js              地图坐标 LL、陆地轮廓 LAND、参考地名 REF
+```
+
+没有构建步骤，也不依赖任何包。数据文件是普通脚本，用全局变量（`var P = [...]`）存放，每条记录占一行，改一条只产生一行 diff。每个文件开头注明了字段顺序。
+
+## 修改数据
+
+- 加人物：在 `people.js` 里照字段顺序加一行，id 用小写拼音或英文。
+- 加关系：在 `relations.js` 里加 `["人物a", "人物b", "说明"]`。
+- 加事件：在 `events.js` 的 `E` 里加一行，写在哪里都行，页面会按时间排序；要上地图，再在 `map.js` 的 `LL` 里加经纬度。
+- 舰船、部队、装备里，关联写成 `"id|说明"`，指向事件或人物的 id。
+
+## 本地运行
+
+直接双击 `index.html` 就能打开。也可以起一个本地服务器：
+
+```bash
+python3 -m http.server 8000
+# 打开 http://localhost:8000
+```
+
+## 部署到 Vercel
+
+1. 把仓库推到 GitHub。
+2. 在 Vercel 里 **Add New → Project**，导入这个仓库。
+3. Framework Preset 选 **Other**，Build Command 留空，Output Directory 留空（即仓库根目录）。
+4. 点 Deploy。之后每次推到默认分支都会自动重新部署，其他分支会生成预览链接。
+
+不需要 `vercel.json`。
+
+## 许可
+
+尚未选定许可证。代码可考虑 MIT，资料文字可考虑 CC BY-NC 4.0，确定后加一个 `LICENSE` 文件。

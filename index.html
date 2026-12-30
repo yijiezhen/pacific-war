@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太平洋战争人物图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>太平洋战争人物图谱<small>1931–1945，从九一八到密苏里号。读青梅煮酒《太平洋战争》的对照索引，另含明治以来的背景：点人物、事件、舰船或部队，看与之相连的人和事</small></h1>
+  <div class="search">
+    <input id="q" type="search" placeholder="搜索人物、事件、舰船、装备、部队" autocomplete="off" aria-label="搜索人物、事件、舰船、部队">
+    <div class="results" id="res"></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="graph" aria-selected="true">图谱</button>
+    <button role="tab" data-tab="people" aria-selected="false">人物</button>
+    <button role="tab" data-tab="events" aria-selected="false">事件</button>
+    <button role="tab" data-tab="map" aria-selected="false">地图</button>
+    <button role="tab" data-tab="ships" aria-selected="false">舰船</button>
+    <button role="tab" data-tab="weapons" aria-selected="false">装备</button>
+    <button role="tab" data-tab="units" aria-selected="false">部队</button>
+    <button role="tab" data-tab="offices" aria-selected="false">职位</button>
+  </div>
+</header>
+
+<section class="view on" id="v-graph">
+  <div class="stage">
+    <div class="stagebar"><button id="back" disabled>← 返回</button><span id="hint">点周围任意一个图形，切换中心</span></div>
+    <svg id="g" role="group" aria-label="关系图"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <article class="card" id="detail"></article>
+</section>
+<section class="view" id="v-people"><div class="chips" id="pf"></div><div id="plist"></div></section>
+<section class="view" id="v-events"><div class="tl" id="elist"></div></section>
+<section class="view" id="v-map"><div class="chips" id="mf"></div><div class="mapwrap"><svg id="map" role="group" aria-label="事件地图"></svg></div><div id="mlist"></div></section>
+<section class="view" id="v-weapons"><div id="wlist"></div></section>
+<section class="view" id="v-ships"><div id="slist"></div></section>
+<section class="view" id="v-units"><div id="ulist"></div></section>
+<section class="view" id="v-offices"><div id="olist"></div></section>
+
+<footer>内容是依据通行史料整理的概要，方便阅读时对照，并非原书摘录；部分经历与轶事取自青梅煮酒《太平洋战争》（全十册），只取事实、另行转述；人物言论是译文大意，不是逐字引文；个别细节史家说法不一，以原书和专门著作为准。</footer>
+</div>
+
+<script src="js/data/groups.js"></script>
+<script src="js/data/people.js"></script>
+<script src="js/data/people_extra.js"></script>
+<script src="js/data/relations.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/ships.js"></script>
+<script src="js/data/units.js"></script>
+<script src="js/data/weapons.js"></script>
+<script src="js/data/offices.js"></script>
+<script src="js/data/anecdotes.js"></script>
+<script src="js/data/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
