@@ -121,6 +121,8 @@ function evBrief(o){var d=typeof ED!=='undefined'&&ED[o.id];if(!d)return '';
   return h?'<section><h3>要览</h3>'+h+'</section>':''}
 // 人物履历要览：出生、学历、军衔与要职、结局，见 js/data/people_details.js
 function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h=kv([['出生',d.b],['学历',d.s],['军衔与要职',d.k],['结局',d.f]]);return h?'<section><h3>履历要览</h3>'+h+'</section>':''}
+// 部队要览：编成、驻地、历任主官、编制、结局，见 js/data/unit_details.js
+function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([['编成',d.f],['驻地',d.h],['历任主官',d.k],['编制',d.x],['结局',d.e]]);return h?'<section><h3>部队要览</h3>'+h+'</section>':''}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec('结果',d.r)+sec('影响',d.c):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
@@ -149,7 +151,7 @@ function renderDetail(){
     h+=sec('简介',o.b)+anec(o)+rows('用在哪些战斗','e',l.e)+rows('相关人物','p',l.p);
   }else{
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+G[o.g]+'</span><span>'+o.k+'</span></div></div>';
-    h+=sec('简介',o.b)+anec(o)+rows('参加的战斗','e',l.e)+rows('相关人物','p',l.p)+rows('所属舰只','s',l.s);
+    h+=sec('简介',o.b)+uBrief(o)+anec(o)+rows('参加的战斗','e',l.e)+rows('相关人物','p',l.p)+rows('所属舰只','s',l.s);
   }
   $('#detail').innerHTML=h;
   $('#back').disabled=!hist.length;
