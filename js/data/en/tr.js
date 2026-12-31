@@ -15586,7 +15586,7 @@ var TR_EN = {
 "BM.cabanatuan.s.3.0.4":"<Over 500 freed in thirty minutes",
 "BM.cabanatuan.s.4.0.4":"_Guerrillas hold the Cabu bridge",
 "BM.cabanatuan.s.5.0.3":"Carabao carts back to American lines",
-"BM.tokyo.p.0.0":"Tokyo",
+"BM.tokyo.p.0.0":"<Tokyo",
 "BM.tokyo.p.1.0":"Nagoya",
 "BM.tokyo.p.2.0":"Osaka",
 "BM.tokyo.p.3.0":"Iwo Jima",
