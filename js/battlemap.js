@@ -108,7 +108,7 @@ var BMAP = (function(){
     var id = box.dataset.bm, k = +box.dataset.k, m = BM[id], ph = BA[id], ks = keys(m), st = stepFor(m, k), i = ks.indexOf(st);
     box.querySelector('.bmmap').innerHTML = svg(id, k);
     var t = st >= 0 ? ph[st] : null;
-    box.querySelector('.bmcap').innerHTML = t ? (t[0] ? '<time>' + t[0] + '</time>' : '') + '<b>' + t[1] + '</b>' + (st !== k ? '<i>（图示为此前阶段）</i>' : '') : '<b>展开下面的阶段，地图会跟着变化</b>';
+    box.querySelector('.bmcap').innerHTML = t ? (t[0] ? '<time>' + t[0] + '</time>' : '') + '<b>' + t[1] + '</b>' + (st !== k ? '<i>（图示为此前阶段）</i>' : '') : '<b>按 ▶ 或展开下面的阶段，看兵力怎样移动</b>';
     box.querySelector('.bmprev').disabled = i <= 0;
     box.querySelector('.bmnext').disabled = i >= ks.length - 1;
   }
