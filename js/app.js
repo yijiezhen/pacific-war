@@ -90,7 +90,9 @@ function artSvg(o){
   if(o.t==='w'){var k=WKIND[o.id];return k?'<svg viewBox="0 0 100 80" fill="currentColor" aria-hidden="true">'+WART[k]+'</svg>':''}
   return '';
 }
-function artBlock(o){var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?tr('舰种示意图，不是该舰的照片'):tr('类别示意图，不是实物照片'))+'</figcaption></figure>':''}
+function photoBlock(o){var p=typeof PH!=='undefined'&&PH[o.t+':'+o.id];if(!p)return '';
+  return '<figure class="photo '+o.t+'ph"><img src="'+p[0]+'" width="'+p[1]+'" height="'+p[2]+'" alt="'+o.n+'" loading="lazy"><figcaption>'+tr('图：')+'<a href="'+p[5]+'" target="_blank" rel="noopener">'+(LANG!=='en'&&p[3]==='Unknown author'?'作者不详':p[3])+'</a> · '+(LANG!=='en'&&/^Public domain$/i.test(p[4])?'公有领域':p[4])+'</figcaption></figure>'}
+function artBlock(o){var ph=photoBlock(o);if(ph)return ph;var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?tr('舰种示意图，不是该舰的照片'):tr('类别示意图，不是实物照片'))+'</figcaption></figure>':''}
 function locBlock(id){
   var c=LL[id];if(!c)return '';
   var q=px(c[0],c[1]),w=44*MP.k,h=28*MP.k;
@@ -135,6 +137,7 @@ function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(sel.t==='p'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
+    h+=photoBlock(o);
     h+=sec(tr('简介'),[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec(tr('性格'),o.c)+anec(o);
     if(Q[o.id])h+=tr('<section><h3>言论</h3><div class="qs">')+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
     h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';

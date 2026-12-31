@@ -84,7 +84,7 @@ var UI_EN = {
   // 列表
   '航空母舰': 'Aircraft carriers', '战列舰、铁甲舰': 'Battleships and ironclads', '重巡洋舰': 'Heavy cruisers', '轻巡洋舰及早期巡洋舰': 'Light and early cruisers',
   '驱逐舰': 'Destroyers', '驱逐舰各舰级': 'Destroyer classes', '潜艇': 'Submarines',
-  '舰种示意图，不是该舰的照片': 'Drawing of the ship type, not a photo of this ship', '类别示意图，不是实物照片': 'Drawing of the type, not a photo',
+  '舰种示意图，不是该舰的照片': 'Drawing of the ship type, not a photo of this ship', '类别示意图，不是实物照片': 'Drawing of the type, not a photo', '图：': 'Photo: ',
   '<span><span class="dot jn"></span>人物（按阵营着色）</span><span><span class="dia"></span>事件</span><span><span class="shp jn"></span>舰船</span><span><span class="sq ja"></span>部队</span><span><span class="tri us"></span>装备</span>':
     '<span><span class="dot jn"></span>People (coloured by side)</span><span><span class="dia"></span>Events</span><span><span class="shp jn"></span>Ships</span><span><span class="sq ja"></span>Units</span><span><span class="tri us"></span>Weapons</span>',
   '<h2 class="oh">美国</h2>': '<h2 class="oh">United States</h2>', '<h2 class="oh">日本</h2>': '<h2 class="oh">Japan</h2>',

@@ -13,6 +13,8 @@ Contents: 275 people, 136 events, 107 ships, 116 units, 31 weapons, lists of off
 - `js/i18n.js`: the language switch and the English interface strings; `js/data/en/tr.js` holds the English translation of all the data as a table of `path: text` (for example `P.yamamoto.6`), loaded only in English mode
 - `js/timemap.js`: the time-slider map; `js/data/front.js` holds the areas Japan held by phase, `js/data/basemap.js` the coastline
 
+- `img/` and `js/data/photos.js`: photos of people and ships from Wikimedia Commons, all public domain or freely licensed; each shows its author and licence, and [CREDITS.md](CREDITS.md) lists them all
+
 No build step and no dependencies.
 
 ## Base map

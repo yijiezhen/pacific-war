@@ -242,3 +242,11 @@ header{position:relative}
 .langbtn{position:absolute;right:0;top:2px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
 .langbtn[hidden]{display:none}
 html[lang="en"] h1{padding-right:56px}
+
+/* photos from Wikimedia Commons */
+.photo{margin:0;text-align:center}
+.photo img{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.photo.pph img{max-width:150px}
+.photo.sph img{width:100%;max-width:440px}
+.photo figcaption{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.photo figcaption a{color:inherit}
