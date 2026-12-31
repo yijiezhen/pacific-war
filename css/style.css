@@ -250,3 +250,8 @@ html[lang="en"] h1{padding-right:56px}
 .photo.sph img{width:100%;max-width:440px}
 .photo figcaption{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
 .photo figcaption a{color:inherit}
+/* battle map stepper: big arrows that fill the button, 44px tap target */
+.bmbar button.bmprev,.bmbar button.bmnext{width:44px;height:44px;font-size:0;position:relative;color:var(--accent,var(--ink))}
+.bmbar button.bmprev::before,.bmbar button.bmnext::before{content:"";position:absolute;top:10px;bottom:10px;left:12px;right:12px;background:currentColor}
+.bmbar button.bmprev::before{clip-path:polygon(100% 0,100% 100%,8% 50%)}
+.bmbar button.bmnext::before{clip-path:polygon(0 0,92% 50%,0 100%)}
