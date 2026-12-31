@@ -123,6 +123,8 @@ function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h
 function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([['编成',d.f],['驻地',d.h],['历任主官',d.k],['编制',d.x],['结局',d.e]]);return h?'<section><h3>部队要览</h3>'+h+'</section>':''}
 // 舰船要览：建造、性能、舰长、残骸与纪念，见 js/data/ship_details.js
 function sBrief(o){var d=typeof SD!=='undefined'&&SD[o.id];if(!d)return '';var h=kv([['建造',d.b],['性能',d.d],['舰长',d.k],['残骸与纪念',d.w]]);return h?'<section><h3>舰船要览</h3>'+h+'</section>':''}
+// 装备要览：研制与服役、性能、产量、使用者、主要战绩、结局与影响，见 js/data/weapon_details.js
+function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h=kv([['研制与服役',d.m],['性能',d.d],['产量',d.n],['使用者',d.u],['主要战绩',d.x],['结局与影响',d.f]]);return h?'<section><h3>装备要览</h3>'+h+'</section>':''}
 // 详细战斗经过：BA[id] = [[时间, 阶段标题, [段落…]], …]；段落里可写 {p:id|文字}、{s:id|文字}、{u:id|文字}、{e:id|文字} 链接到条目
 function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
 function baBlock(a){return '<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>'+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
@@ -152,7 +154,7 @@ function renderDetail(){
   }else if(sel.t==='w'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+' 年起</span></div></div>';
     h+=artBlock(o);
-    h+=sec('简介',o.b)+anec(o)+rows('用在哪些战斗','e',l.e)+rows('相关人物','p',l.p);
+    h+=sec('简介',o.b)+wBrief(o)+anec(o)+rows('用在哪些战斗','e',l.e)+rows('相关人物','p',l.p);
   }else{
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+G[o.g]+'</span><span>'+o.k+'</span></div></div>';
     h+=sec('简介',o.b)+uBrief(o)+anec(o)+rows('参加的战斗','e',l.e)+rows('相关人物','p',l.p)+rows('所属舰只','s',l.s);
