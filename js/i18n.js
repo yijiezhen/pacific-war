@@ -54,7 +54,7 @@ function applyStaticEN(){
   var b = q('#back'); if (b) b.textContent = '← Back';
   var hi = q('#hint'); if (hi) hi.textContent = 'Tap any shape around the centre to make it the centre';
   var g = q('#g'); if (g) g.setAttribute('aria-label', 'Relationship graph');
-  var f = q('footer'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading; not excerpts from any book. Some facts were taken from Qingmei Zhujiu’s ten-volume Chinese history of the Pacific War and retold in our own words. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
+  var f = q('footer'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading; not excerpts from any book. Some facts were taken from a ten-volume Chinese history of the Pacific War and retold in our own words. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
 }
 
 var UI_EN = {
