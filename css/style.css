@@ -209,3 +209,30 @@ svg text.ml{font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surf
 .tmnav button{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--surface);font-size:13.5px;max-width:48%}
 .tmnav button:last-child{text-align:right}
 .tmnav small{display:block;color:var(--muted);font-size:11.5px}
+
+/* 战斗示意图（js/battlemap.js） */
+:root{--bmj:#9e2a2e;--bma:#1f5fa8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bmj:#f08f92;--bma:#86b8f0}}
+:root[data-theme="dark"]{--bmj:#f08f92;--bma:#86b8f0}
+.bm{position:sticky;top:0;z-index:3;background:var(--surface);padding:6px 0 8px;margin:0 0 6px}
+.bmmap svg{display:block;width:100%;height:auto;max-height:40vh;background:var(--sea);border:1px solid var(--line);border-radius:8px}
+.bm-sea{fill:var(--sea)}.bm-land{fill:var(--landc);stroke:var(--coast);stroke-linejoin:round}
+.bm-pl{fill:var(--muted)}.bm-isl{fill:var(--landc);stroke:var(--coast)}
+svg text.bm-pt{fill:var(--muted)}
+svg text.bm-t{font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:.28em;stroke-linejoin:round}
+.bm-j text.bm-t{fill:var(--bmj)}.bm-a text.bm-t{fill:var(--bma)}.bm-n text.bm-t{fill:var(--muted)}
+.bm-ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bm-j .bm-ln,.bm-j .bm-x{stroke:var(--co)}.bm-a .bm-ln,.bm-a .bm-x{stroke:var(--cl)}.bm-n .bm-ln{stroke:var(--muted)}
+.bm-j .bm-hd,.bm-j .bm-u{fill:var(--co)}.bm-a .bm-hd,.bm-a .bm-u{fill:var(--cl)}
+.bm-u{stroke:var(--surface)}.bm-x{fill:none;stroke-linecap:round}
+.bm-z{fill-opacity:.22}.bm-j .bm-z{fill:var(--co);stroke:var(--co)}.bm-a .bm-z{fill:var(--cl);stroke:var(--cl)}
+.bm-old{opacity:.35}
+.bmbar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bmbar button{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:none;font-size:13px}
+.bmbar button:disabled{opacity:.3}
+.bmcap{flex:1;min-width:0;font-size:13.5px;line-height:1.4}
+.bmcap time{color:var(--accent);margin-right:6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bmcap i{font-style:normal;color:var(--muted);font-size:12px}
+.bmhide{font-size:12px;color:var(--muted);margin-top:4px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.bm.bmoff{position:static}.bm.bmoff .bmmap,.bm.bmoff .bmbar{display:none}
+.ba:has(.bm:not(.bmoff)) details.ph{scroll-margin-top:calc(40vh + 90px)}
