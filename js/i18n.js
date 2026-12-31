@@ -30,7 +30,7 @@ function applyEN(){
     }
     if (x && typeof x === 'object') for (var k in x) (function(k){ rec(x[k], p + '.' + k, function(t){ x[k] = t; }); })(k);
   }
-  ['G','P','M','Q','BKX','PD','R','E','C','ED','BA','S','SD','U','UD','W','WD','O','X','REF','FB','FP','ISL','BM'].forEach(function(g){
+  ['G','P','M','EV','Q','BKX','PD','R','E','C','ED','BA','S','SD','U','UD','W','WD','O','X','REF','FB','FP','ISL','BM'].forEach(function(g){
     var v = window[g]; if (!v) return;
     if (g === 'R'){ v.forEach(function(r){ var t = TR_EN['R.' + r[0] + '|' + r[1] + '.2']; if (t !== undefined) r[2] = t; }); return; }
     if (isRowArr(v)){
@@ -61,7 +61,7 @@ var UI_EN = {
   // 阵营、国别
   '日本': 'Japan', '美国': 'US', '英国': 'Britain', '中国': 'China',
   // 栏目标题
-  '简介': 'Summary', '性格': 'Character', '结局': 'Fate', '概要': 'Summary', '结果': 'Result', '影响': 'Consequences',
+  '简介': 'Summary', '评价': 'Assessment', '性格': 'Character', '结局': 'Fate', '概要': 'Summary', '结果': 'Result', '影响': 'Consequences',
   '相关人物': 'Related people', '相关事件': 'Related events', '相关舰船': 'Related ships', '相关部队': 'Related units', '相关装备': 'Related weapons',
   '参加的战斗': 'Battles', '用在哪些战斗': 'Used in', '所属部队': 'Units', '所属舰只': 'Ships', '参战舰船': 'Ships involved', '参战部队': 'Units involved',
   '全部展开': 'Expand all', '全部收起': 'Collapse all',
