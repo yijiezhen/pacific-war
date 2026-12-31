@@ -123,6 +123,8 @@ function evBrief(o){var d=typeof ED!=='undefined'&&ED[o.id];if(!d)return '';
   return h?tr('<section><h3>要览</h3>')+h+'</section>':''}
 // 人物履历要览：出生、学历、军衔与要职、结局，见 js/data/people_details.js
 function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h=kv([[tr('出生'),d.b],[tr('学历'),d.s],[tr('军衔与要职'),d.k],[tr('结局'),d.f]]);return h?tr('<section><h3>履历要览</h3>')+h+'</section>':''}
+// 人物补充：最艰难的抉择 HC、战争之外 LF、师友与对手 FR、1945 年以后 AF，见 js/data/people_more.js；文字里可写 {p:id|文字} 链接
+function pMore(o){if(typeof HC==='undefined')return '';var h='';[[HC,'最艰难的抉择'],[LF,'战争之外'],[FR,'师友与对手'],[AF,'1945 年以后']].forEach(function(x){var t=x[0]&&x[0][o.id];if(t)h+=sec(tr(x[1]),baRef(t).split('\n').join('</p><p>'))});return h}
 // 部队要览：编成、驻地、历任主官、编制、结局，见 js/data/unit_details.js
 function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([[tr('编成'),d.f],[tr('驻地'),d.h],[tr('历任主官'),d.k],[tr('编制'),d.x],[tr('结局'),d.e]]);return h?tr('<section><h3>部队要览</h3>')+h+'</section>':''}
 // 舰船要览：建造、性能、舰长、残骸与纪念，见 js/data/ship_details.js
@@ -139,7 +141,9 @@ function renderDetail(){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
     h+=photoBlock(o);
     h+=sec(tr('简介'),[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec(tr('性格'),o.c)+anec(o);
-    if(Q[o.id])h+=tr('<section><h3>言论</h3><div class="qs">')+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
+    var qs=(Q[o.id]||[]).concat(typeof QX!=='undefined'&&QX[o.id]||[]);
+    if(qs.length)h+=tr('<section><h3>言论</h3><div class="qs">')+qs.map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
+    h+=pMore(o);
     if(typeof EV!=='undefined'&&EV[o.id])h+=sec(tr('评价'),EV[o.id]);
     h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
     h+=rows(tr('相关事件'),'e',l.e)+rows(tr('相关舰船'),'s',l.s)+rows(tr('相关部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);

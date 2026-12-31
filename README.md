@@ -31,6 +31,7 @@ js/data/
   groups.js           阵营代码 G
   people.js           人物 P
   people_extra.js     生平补记 M、言论 Q、补充经历 BKX（及排序提示 BKH、去重 BKD）
+  people_more.js      人物补充：补充言论 QX，最艰难的抉择 HC、战争之外 LF、师友与对手 FR、1945 年以后 AF（英文在 en/people_more.js）
   people_details.js   人物履历要览 PD
   relations.js        人物关系 R
   events.js           事件 E、事件经过 C

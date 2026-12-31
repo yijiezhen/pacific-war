@@ -40,6 +40,14 @@ function applyEN(){
     rec(v, g, function(){});
   });
   document.documentElement.lang = 'en';
+  applyMoreEN();
+}
+// js/data/en/people_more.js 的译文（TR_EN_MORE，键如 HC.yamamoto、QX.truman.0.0）；那个文件载入时也会自己调用一次，先后都不怕
+function applyMoreEN(){
+  if (LANG !== 'en' || typeof TR_EN_MORE === 'undefined') return;
+  for (var k in TR_EN_MORE){ var a = k.split('.'), o = window[a[0]];
+    for (var i = 1; o && i < a.length - 1; i++) o = o[a[i]];
+    if (o && typeof o[a[a.length - 1]] === 'string') o[a[a.length - 1]] = TR_EN_MORE[k]; }
 }
 
 // 静态页面文字（index.html 里带 data-i18n 的元素）
@@ -61,7 +69,7 @@ var UI_EN = {
   // 阵营、国别
   '日本': 'Japan', '美国': 'US', '英国': 'Britain', '中国': 'China',
   // 栏目标题
-  '简介': 'Summary', '评价': 'Assessment', '性格': 'Character', '结局': 'Fate', '概要': 'Summary', '结果': 'Result', '影响': 'Consequences',
+  '简介': 'Summary', '评价': 'Assessment', '最艰难的抉择': 'The hardest choice', '战争之外': 'Outside the war', '师友与对手': 'Friends and rivals', '1945 年以后': 'After 1945', '性格': 'Character', '结局': 'Fate', '概要': 'Summary', '结果': 'Result', '影响': 'Consequences',
   '相关人物': 'Related people', '相关事件': 'Related events', '相关舰船': 'Related ships', '相关部队': 'Related units', '相关装备': 'Related weapons',
   '参加的战斗': 'Battles', '用在哪些战斗': 'Used in', '所属部队': 'Units', '所属舰只': 'Ships', '参战舰船': 'Ships involved', '参战部队': 'Units involved',
   '全部展开': 'Expand all', '全部收起': 'Collapse all',
