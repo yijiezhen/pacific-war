@@ -49,7 +49,7 @@ function applyStaticEN(){
   var q = function(s){ return document.querySelector(s); };
   var h = q('h1'); if (h) h.innerHTML = 'Pacific War Atlas<small>1931–1945, from Mukden to the Missouri, with background back to the Meiji era. A companion index for reading about the war: tap a person, event, ship, weapon or unit to see the people and events linked to it.</small>';
   var s = q('#q'); if (s){ s.placeholder = 'Search people, events, ships, weapons, units'; s.setAttribute('aria-label', 'Search'); }
-  var names = {graph: 'Graph', people: 'People', events: 'Events', map: 'Map', ships: 'Ships', weapons: 'Weapons', units: 'Units', offices: 'Posts'};
+  var names = {graph: 'Graph', people: 'People', events: 'Events', map: 'Map', ships: 'Ships', weapons: 'Weapons', units: 'Units', offices: 'Posts', stats: 'Numbers'};
   document.querySelectorAll('.tabs button').forEach(function(b){ if (names[b.dataset.tab]) b.textContent = names[b.dataset.tab]; });
   var b = q('#back'); if (b) b.textContent = '← Back';
   var hi = q('#hint'); if (hi) hi.textContent = 'Tap any shape around the centre to make it the centre';

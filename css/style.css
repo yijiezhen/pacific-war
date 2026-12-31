@@ -255,3 +255,39 @@ html[lang="en"] h1{padding-right:56px}
 .bmbar button.bmprev::before,.bmbar button.bmnext::before{content:"";position:absolute;top:10px;bottom:10px;left:12px;right:12px;background:currentColor}
 .bmbar button.bmprev::before{clip-path:polygon(100% 0,100% 100%,8% 50%)}
 .bmbar button.bmnext::before{clip-path:polygon(0 0,92% 50%,0 100%)}
+
+/* 数字页图表（js/charts.js） */
+:root{--stj:#9e2a2e;--sta:#1f5fa8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stj:#e8777b;--sta:#5b9ae0}}
+:root[data-theme="dark"]{--stj:#e8777b;--sta:#5b9ae0}
+#v-stats{max-width:760px;margin:0 auto;padding:4px 2px 24px}
+.stintro{color:var(--muted);margin:4px 0 14px;line-height:1.6}
+.stcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin:0 0 16px}
+.stcard figcaption{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stcard h3{margin:0;font-family:var(--display);font-size:1.1em}
+.stunit{color:var(--muted);font-size:.85em}
+.stleg{display:flex;gap:16px;margin:8px 0 2px;font-size:.88em;color:var(--ink)}
+.stleg span,.sttip span{display:inline-flex;align-items:center;gap:6px}
+.stleg i,.sttip i{display:inline-block;width:10px;height:10px;border-radius:3px}
+i.st-j{background:var(--stj)} i.st-a{background:var(--sta)}
+.stchart{position:relative}
+.stchart svg{display:block;width:100%;height:auto;font-family:var(--body);overflow:visible}
+.st-grid{stroke:var(--line);stroke-width:1;opacity:.7}
+.st-base{stroke:var(--muted);stroke-width:1}
+.st-ax{fill:var(--muted);font-size:12px}
+.st-cat{fill:var(--ink);font-size:13px}
+.st-lab{fill:var(--ink);font-size:12.5px}
+path.st-bar.st-j{fill:var(--stj)} path.st-bar.st-a{fill:var(--sta)}
+.st-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.st-line.st-j{stroke:var(--stj)} .st-line.st-a{stroke:var(--sta)}
+.st-dot{stroke:var(--surface);stroke-width:2} .st-dot.st-j{fill:var(--stj)} .st-dot.st-a{fill:var(--sta)}
+.st-cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.st-hit{fill:transparent} .st-hit.on{fill:var(--ink);opacity:.05} .st-go{cursor:pointer}
+.sttip{display:none;position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.84em;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:2}
+.sttip b{display:block}
+.sttip span{display:flex}
+.stnote{color:var(--muted);font-size:.86em;line-height:1.6;margin:8px 0 4px}
+.sttab summary{cursor:pointer;color:var(--accent);font-size:.86em}
+.sttab table{border-collapse:collapse;margin:6px 0;font-size:.86em}
+.sttab th,.sttab td{padding:3px 12px 3px 0;text-align:right;border-bottom:1px solid var(--line)}
+.sttab th:first-child{text-align:left}

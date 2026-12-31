@@ -185,12 +185,13 @@ function renderLists(){
     return q?'<button data-t="p" data-id="'+q.id+'"><time>'+r[1]+'</time><span><span class="dot '+q.g+'"></span><b>'+q.n+'</b>'+nt+'</span></button>':'<div><time>'+r[1]+'</time><span class="plain">'+r[0]+nt+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>'}
   $('#olist').innerHTML=tr('<h2 class="oh">日本</h2>')+offs(O.filter(function(o){return o[3]!=='us'}))+tr('<h2 class="oh">美国</h2>')+offs(O.filter(function(o){return o[3]==='us'}));
 }
-var TABS=['graph','people','events','map','ships','weapons','units','offices'];
+var TABS=['graph','people','events','map','ships','weapons','units','offices','stats'];
 function setTab(t){
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
   TABS.forEach(function(v){$('#v-'+v).classList.toggle('on',v===t)});
   if(t==='graph')renderGraph();
   if(t==='map'&&window.renderMap)window.renderMap();
+  if(t==='stats'&&window.renderStats)window.renderStats();
 }
 var MP={x0:70,x1:210,y0:-21,y1:58,k:6.4};
 function px(lon,lat){return [+((lon-MP.x0)*MP.k).toFixed(1),+((MP.y1-lat)*MP.k).toFixed(1)]}
