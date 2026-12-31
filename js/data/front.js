@@ -88,6 +88,7 @@ var FB = {
   // ── 华中、华南 ──
   shanghai: ["上海与苏南东部", [[120.0,31.0],[120.6,30.6],[121.9,30.6],[122.2,31.5],[121.0,31.75],[120.3,31.95],[120.0,31.6]]],
   nanjing: ["南京、杭州与苏南、皖南沿江", [[118.3,31.2],[118.6,32.3],[119.0,32.35],[120.3,31.95],[120.0,31.0],[120.6,30.6],[120.4,30.1],[119.4,30.2],[118.7,30.6]]],
+  subei: ["苏北（扬州、南通、淮阴）", [[118.6,32.3],[119.0,32.35],[120.3,31.95],[121.0,31.75],[121.9,31.8],[121.3,32.5],[120.8,33.0],[119.6,33.2],[118.7,33.2],[117.8,32.8]]],
   hefei: ["合肥与淮南", [[117.8,32.8],[117.7,31.7],[117.0,31.6],[116.6,32.2],[116.9,32.6]]],
   yangtze: ["长江沿岸（安庆、九江、武汉）", [[118.9,32.35],[118.0,31.8],[117.0,31.1],[116.4,30.5],[115.9,30.3],[115.3,30.45],[114.7,30.7],[114.3,31.0],[113.6,31.05],[113.4,30.5],[113.6,30.0],[114.2,29.7],[115.0,29.6],[115.7,29.2],[116.3,29.4],[117.0,30.2],[117.9,30.6],[118.7,30.8],[118.3,31.2]]],
   xinyang: ["大别山北麓与信阳", [[116.6,32.2],[117.0,31.6],[115.9,31.75],[114.9,31.85],[113.9,32.0],[113.8,32.5],[114.6,32.6],[116.0,32.6]]],
@@ -235,7 +236,7 @@ var FP = [
   ["1937.12", "南京沦陷", "日军攻入南京，开始长达六周的大屠杀；杭州、济南也在月底失守。", "nanjing:o sd_n:o"],
   ["1938.1", "青岛失守", "日军再占青岛，胶东沿海落入日军之手。", "sd_e:o"],
   ["1938.3", "晋南、豫北失守", "日军占临汾、运城，推进到黄河北岸；新乡、焦作失守。", "shanxi_s:o henan_n:o"],
-  ["1938.5", "徐州会战", "台儿庄大捷之后，日军集中重兵合围徐州，中国军队 5 月突围。合肥也在这个月失守。厦门、金门已于此前沦陷。", "xuzhou:o hefei:o xiamen:o"],
+  ["1938.5", "徐州会战", "台儿庄大捷之后，日军集中重兵合围徐州，中国军队 5 月突围。合肥也在这个月失守。厦门、金门已于此前沦陷。", "xuzhou:o hefei:o xiamen:o subei:o"],
   ["1938.10", "广州、武汉失守", "6 月黄河决堤阻挡日军西进。日军转而沿长江西上，10 月下旬占领武汉；同月从大亚湾登陆，攻占广州。", "yangtze:o xinyang:o guangzhou:o"],
   ["1938.11", "战略相持", "日军 11 月占岳阳，武汉会战结束。战争转入相持，日军已无力大规模进攻。", "yueyang:o"],
   ["1939.3", "海南岛、南昌", "日军 2 月占领海南岛，3 月攻占南昌。", "hainan:o nanchang:o"],
@@ -286,7 +287,7 @@ var FP = [
   ["1945.6", "冲绳战役结束", "冲绳战斗 6 月下旬结束，军民死亡二十多万。澳军登陆文莱湾，中国军队收复柳州；吕宋日军退入北部山区。", "-r_okin_n -r_kerama r_okinawa:r r_brunei:r -gx_lz -ph_lzc -r_luzonc -ph_lznc -ph_min ph_minint:o"],
   ["1945.7", "收复桂林", "中国军队 7 月 28 日收复桂林；澳军登陆巴厘巴板。", "-gx_gl r_balik:r"],
   ["1945.8", "原子弹、苏联出兵、日本投降", "美国 6 日、9 日在广岛、长崎投下原子弹；苏联 8 日对日宣战，迅速占领东北、朝鲜北部和南库页岛。15 日日本宣布投降，各地日军等待受降。", "-manchu -rehe -meng -korea_n -karafuto -kwantung"],
-  ["1945.9", "受降", "9 月 2 日在“密苏里”号上签署投降书，9 日在南京向中国投降。千岛群岛被苏军占领，美军登陆朝鲜南部，各地日军陆续缴械。", "-kuril -marcus -korea_s -pingjin -hebei_c -hebei_s -henan_n -sd_n -sd_e -xuzhou -shanxi_n -shanxi_s -ehebei -shanghai -nanjing -hefei -yangtze -xinyang -yueyang -nanchang -yichang -ningbo -xiamen -guangzhou -shantou -hainan -hongkong -henan_w -hunan1 -hunan2 -yuehan -henan_sw -thai -ic_n -ic_s -bur_ten -bur_shan -my_n -my_s -singapore -bor_n -bor_s -r_tarakan -r_brunei -r_balik -sumatra -java -sundas -celebes -moluccas -ph_cord -ph_bataan -ph_minint -ph_davao -r_zambo -ng_vogel -ng_sarmi -ng_wewak -r_sansapor -nb_e -nireland -boug -r_torokina -wake -nauru -andaman -r_morotai -mandate -r_kwaj -r_majuro -r_eniwetok -r_saipan -r_peleliu -r_ulithi -r_iwo"],
+  ["1945.9", "受降", "9 月 2 日在“密苏里”号上签署投降书，9 日在南京向中国投降。千岛群岛被苏军占领，美军登陆朝鲜南部，各地日军陆续缴械。", "-kuril -marcus -korea_s -pingjin -hebei_c -hebei_s -henan_n -sd_n -sd_e -xuzhou -shanxi_n -shanxi_s -ehebei -shanghai -nanjing -subei -hefei -yangtze -xinyang -yueyang -nanchang -yichang -ningbo -xiamen -guangzhou -shantou -hainan -hongkong -henan_w -hunan1 -hunan2 -yuehan -henan_sw -thai -ic_n -ic_s -bur_ten -bur_shan -my_n -my_s -singapore -bor_n -bor_s -r_tarakan -r_brunei -r_balik -sumatra -java -sundas -celebes -moluccas -ph_cord -ph_bataan -ph_minint -ph_davao -r_zambo -ng_vogel -ng_sarmi -ng_wewak -r_sansapor -nb_e -nireland -boug -r_torokina -wake -nauru -andaman -r_morotai -mandate -r_kwaj -r_majuro -r_eniwetok -r_saipan -r_peleliu -r_ulithi -r_iwo"],
   ["1945.10", "台湾光复", "10 月 25 日在台北举行受降典礼，台湾、澎湖回归中国。", "-taiwan"]
 ];
 
