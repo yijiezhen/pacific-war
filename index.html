@@ -33,6 +33,7 @@
 </header>
 
 <section class="view on" id="v-graph">
+  <div class="otd" id="otd" aria-live="polite"></div>
   <div class="stage">
     <div class="stagebar"><button id="back" disabled>← 返回</button><span id="hint">点周围任意一个图形，切换中心</span></div>
     <svg id="g" role="group" aria-label="关系图"></svg>
@@ -75,6 +76,7 @@
 <script src="js/data/battle_maps.js"></script>
 <script src="js/data/photos.js"></script>
 <script src="js/data/stats.js"></script>
+<script src="js/data/onthisday.js"></script>
 <script>if (LANG === 'en') document.write('<script src="js/data/en/tr.js"><\/script>');</script>
 <script>applyEN();</script>
 <script src="js/timemap.js"></script>
@@ -82,5 +84,6 @@
 <script src="js/charts.js"></script>
 <script>applyStaticEN();(function(){var b=document.getElementById('langbtn');b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切换到中文':'Switch to English');b.onclick=function(){setLang(LANG==='en'?'zh':'en')};})();</script>
 <script src="js/app.js"></script>
+<script src="js/otd.js"></script>
 </body>
 </html>

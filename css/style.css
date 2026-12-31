@@ -291,3 +291,22 @@ path.st-bar.st-j{fill:var(--stj)} path.st-bar.st-a{fill:var(--sta)}
 .sttab table{border-collapse:collapse;margin:6px 0;font-size:.86em}
 .sttab th,.sttab td{padding:3px 12px 3px 0;text-align:right;border-bottom:1px solid var(--line)}
 .sttab th:first-child{text-align:left}
+/* 首页：历史上的今天（js/otd.js） */
+.otd{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px 8px}
+.otdhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.otdhead h2{margin:0;font-family:var(--display);font-weight:900;font-size:18px;display:flex;align-items:baseline;gap:10px}
+.otdhead h2 span{font-family:var(--body);font-weight:600;font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+.otdnav{display:flex;gap:6px}
+.otdnav button{padding:3px 10px;border:1px solid var(--line);border-radius:4px;font-size:13px;color:var(--ink)}
+.otdnote{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.otdlist{display:grid;grid-template-columns:1fr;gap:0 18px;margin-top:4px}
+@media (min-width:880px){.otdlist{grid-template-columns:1fr 1fr}}
+.otdlist button{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;align-items:baseline;width:100%;text-align:left;padding:7px 2px;border-top:1px solid var(--line)}
+.otdlist time{font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
+.otdlist time small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.otdlist b{font-weight:600}
+.otdlist i{display:block;font-style:normal;color:var(--muted);font-size:12.5px;line-height:1.45}
+.otdk{display:inline-block;width:9px;height:9px;flex:none}
+.otdk.p{border-radius:50%;background:var(--jn)}
+.otdk.s{width:14px;height:7px;border-radius:4px;background:var(--muted)}
+.otdmore{margin-top:2px;padding:6px 2px;font-size:13px;color:var(--accent)}
