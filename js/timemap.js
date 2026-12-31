@@ -47,7 +47,7 @@ var TM = (function(){
 
   var RANGES = [
     {id: 'early', n: '1894–1931', a: mk('1894.1'), b: mk('1931.8'), box: [104, 19, 160, 56]},
-    {id: 'war', n: '1931–1945', a: mk('1931.9'), b: mk('1945.10'), box: [92, -14, 184, 55]}
+    {id: 'war', n: '1931–1945', a: mk('1931.9'), b: mk('1945.10'), box: [96, -14, 204, 54]}
   ];
 
   // 某月的控制区状态
@@ -181,7 +181,7 @@ if (typeof document !== 'undefined') (function(){
     var on = [], past = [];
     TM.EVS.forEach(function(x){ if (x.s > month || x.en < range.a) return; if (x.en >= month) on.push(x); else past.push(x); });
     past.forEach(function(x){ var c = TM.proj(LL[x.e[0]][0], LL[x.e[0]][1]), r = 2.4 * u;
-      o += '<g class="nd tm-past" data-t="e" data-id="' + x.e[0] + '" aria-label="' + x.e[2] + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (8 * u).toFixed(1) + '" fill="transparent"/><rect class="evr" x="' + (c[0] - r).toFixed(1) + '" y="' + (c[1] - r).toFixed(1) + '" width="' + (2 * r).toFixed(1) + '" height="' + (2 * r).toFixed(1) + '" transform="rotate(45 ' + c[0] + ' ' + c[1] + ')"/></g>'; });
+      o += '<g class="tm-ev tm-past" data-t="e" data-id="' + x.e[0] + '" aria-label="' + x.e[2] + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (8 * u).toFixed(1) + '" fill="transparent"/><rect class="evr" x="' + (c[0] - r).toFixed(1) + '" y="' + (c[1] - r).toFixed(1) + '" width="' + (2 * r).toFixed(1) + '" height="' + (2 * r).toFixed(1) + '" transform="rotate(45 ' + c[0] + ' ' + c[1] + ')"/></g>'; });
     var pts = on.map(function(x){ return TM.proj(LL[x.e[0]][0], LL[x.e[0]][1]); });
     pts.forEach(function(c){ boxes.push([c[0] - 8 * u, c[1] - 8 * u, c[0] + 8 * u, c[1] + 8 * u]); });
     function hit(b){ for (var i = 0; i < boxes.length; i++){ var q = boxes[i]; if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return true; } return false; }
@@ -189,7 +189,7 @@ if (typeof document !== 'undefined') (function(){
       var cand = [[10, 4, 'start'], [-10, 4, 'end'], [0, -11, 'middle'], [0, 19, 'middle'], [10, -9, 'start'], [10, 17, 'start'], [-10, -9, 'end'], [-10, 17, 'end']];
       for (var j = 0; j < cand.length; j++){ var cx = c[0] + cand[j][0] * u, cy = c[1] + cand[j][1] * u, an = cand[j][2], x0 = an === 'start' ? cx : an === 'end' ? cx - w : cx - w / 2, bx = [x0, cy - fs, x0 + w, cy + 2 * u];
         if (!hit(bx)){ boxes.push(bx); lab = '<text class="ml" x="' + cx.toFixed(1) + '" y="' + cy.toFixed(1) + '" text-anchor="' + an + '" font-size="' + fs.toFixed(2) + '" stroke-width="' + (3 * u).toFixed(2) + '">' + x.e[1] + '</text>'; break; } }
-      o += '<g class="nd tm-on" data-t="e" data-id="' + x.e[0] + '" tabindex="0" role="button" aria-label="' + x.e[2] + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (14 * u).toFixed(1) + '" fill="transparent"/><circle class="tm-pulse" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (11 * u).toFixed(1) + '" stroke-width="' + (2 * u).toFixed(2) + '"/><rect class="evr" x="' + (c[0] - r).toFixed(1) + '" y="' + (c[1] - r).toFixed(1) + '" width="' + (2 * r).toFixed(1) + '" height="' + (2 * r).toFixed(1) + '" stroke-width="' + (1.5 * u).toFixed(2) + '" transform="rotate(45 ' + c[0] + ' ' + c[1] + ')"/>' + lab + '</g>'; });
+      o += '<g class="tm-ev tm-on" data-t="e" data-id="' + x.e[0] + '" tabindex="0" role="button" aria-label="' + x.e[2] + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + (14 * u).toFixed(1) + '" fill="transparent"/><circle class="tm-pulse" cx="' + c[0] + '" cy="' + c[1] + '" r="' + (11 * u).toFixed(1) + '" stroke-width="' + (2 * u).toFixed(2) + '"/><rect class="evr" x="' + (c[0] - r).toFixed(1) + '" y="' + (c[1] - r).toFixed(1) + '" width="' + (2 * r).toFixed(1) + '" height="' + (2 * r).toFixed(1) + '" stroke-width="' + (1.5 * u).toFixed(2) + '" transform="rotate(45 ' + c[0] + ' ' + c[1] + ')"/>' + lab + '</g>'; });
     // 参考地名
     REF.forEach(function(rf){ var c = TM.proj(rf[1], rf[2]), w = rf[0].length * small, b = [c[0], c[1] - small, c[0] + w + 4 * u, c[1]];
       if (hit(b)) return; boxes.push(b);

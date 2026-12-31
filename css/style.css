@@ -164,6 +164,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 circle.tm-isl{fill:var(--landc);stroke:var(--ink)}
 circle.tm-isl.tm-j{fill:var(--cj)}circle.tm-isl.tm-o{fill:var(--co)}circle.tm-isl.tm-a{fill:var(--ca)}circle.tm-isl.tm-r{fill:var(--cr)}circle.tm-isl.tm-l{fill:var(--cl)}
 svg text.tm-il{fill:var(--muted)}
+.tm-ev{cursor:pointer}
 .tm-on .evr{stroke:var(--surface)}
 .tm-pulse{fill:none;stroke:var(--accent);opacity:.45}
 @media (prefers-reduced-motion:no-preference){.tm-pulse{animation:tmpulse 1.6s ease-in-out infinite}}
