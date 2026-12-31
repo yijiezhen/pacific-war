@@ -140,7 +140,7 @@ function renderDetail(){
   if(sel.t==='p'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
     h+=photoBlock(o);
-    h+=sec(tr('简介'),[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec(tr('性格'),o.c)+anec(o);
+    h+=sec(tr('简介'),[o.b,M[o.id]].filter(Boolean).join(LANG==='en'?' ':''))+pBrief(o)+sec(tr('性格'),o.c)+anec(o);
     var qs=(Q[o.id]||[]).concat(typeof QX!=='undefined'&&QX[o.id]||[]);
     if(qs.length)h+=tr('<section><h3>言论</h3><div class="qs">')+qs.map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
     h+=pMore(o);
