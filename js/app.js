@@ -92,10 +92,8 @@ function artSvg(o){
 function artBlock(o){var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?'舰种示意图，不是该舰的照片':'类别示意图，不是实物照片')+'</figcaption></figure>':''}
 function locBlock(id){
   var c=LL[id];if(!c)return '';
-  var Wd=(MP.x1-MP.x0)*MP.k,Hd=(MP.y1-MP.y0)*MP.k,q=px(c[0],c[1]),o='';
-  LAND.forEach(function(pl){o+='<polygon class="land" points="'+pl.map(function(v){return px(v[0],v[1]).join(',')}).join(' ')+'"/>'});
-  o+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="26" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".5"/><rect class="evr" x="'+(q[0]-9)+'" y="'+(q[1]-9)+'" width="18" height="18" transform="rotate(45 '+q[0]+' '+q[1]+')"/>';
-  return '<figure class="art loc"><svg viewBox="0 0 '+Wd+' '+Hd+'" aria-hidden="true">'+o+'</svg><figcaption>位置示意</figcaption></figure>';
+  var q=px(c[0],c[1]),w=44*MP.k,h=28*MP.k;
+  return '<figure class="art loc"><svg viewBox="'+(q[0]-w/2).toFixed(1)+' '+(q[1]-h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'" aria-hidden="true"><rect class="tm-sea" x="-200" y="-200" width="1400" height="1000"/><use href="#tmLand" class="tm-land"/><use href="#tmLand" class="tm-coast" stroke-width="0.8"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".5"/><rect class="evr" x="'+(q[0]-7)+'" y="'+(q[1]-7)+'" width="14" height="14" transform="rotate(45 '+q[0]+' '+q[1]+')"/></svg><figcaption>位置示意</figcaption></figure>';
 }
 function rows(title,t,list){
   if(!list.length)return '';
@@ -183,34 +181,11 @@ function setTab(t){
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
   TABS.forEach(function(v){$('#v-'+v).classList.toggle('on',v===t)});
   if(t==='graph')renderGraph();
-  if(t==='map')renderMap();
+  if(t==='map'&&window.renderMap)window.renderMap();
 }
-var MP={x0:70,x1:210,y0:-21,y1:58,k:6.4},mper='c';
-var PERIODS=[['all','全部',0,99999999],['z','1931 年以前',0,19301231],['a','1931–36',19310000,19361231],['b','1937–41.11',19370000,19411130],['c','1941.12–42',19411201,19421231],['d','1943',19430000,19431231],['e','1944',19440000,19441231],['f','1945 以后',19450000,99999999]];
+var MP={x0:70,x1:210,y0:-21,y1:58,k:6.4};
 function px(lon,lat){return [+((lon-MP.x0)*MP.k).toFixed(1),+((MP.y1-lat)*MP.k).toFixed(1)]}
-function renderMap(){
-  var per=PERIODS.filter(function(x){return x[0]===mper})[0];
-  $('#mf').innerHTML=PERIODS.map(function(x){return '<button data-p="'+x[0]+'" aria-pressed="'+(x[0]===mper)+'">'+x[1]+'</button>'}).join('');
-  var Wd=(MP.x1-MP.x0)*MP.k,Hd=(MP.y1-MP.y0)*MP.k,o='',svg=$('#map');
-  svg.setAttribute('viewBox','0 0 '+Wd+' '+Hd);svg.setAttribute('width',Wd);svg.setAttribute('height',Hd);
-  for(var lo=80;lo<=200;lo+=20){var a=px(lo,0);o+='<line class="grat" x1="'+a[0]+'" y1="0" x2="'+a[0]+'" y2="'+Hd+'"/><text class="gl" x="'+(a[0]+2)+'" y="10">'+(lo<=180?lo+'°E':(360-lo)+'°W')+'</text>'}
-  for(var la=-20;la<=40;la+=20){var b=px(0,la);o+='<line class="grat" x1="0" y1="'+b[1]+'" x2="'+Wd+'" y2="'+b[1]+'"/><text class="gl" x="2" y="'+(b[1]-2)+'">'+(la===0?'赤道':Math.abs(la)+'°'+(la>0?'N':'S'))+'</text>'}
-  LAND.forEach(function(pl){o+='<polygon class="land" points="'+pl.map(function(c){return px(c[0],c[1]).join(',')}).join(' ')+'"/>'});
-  var evs=E.filter(function(e){return e.k0>=per[2]&&e.k0<=per[3]}),on=evs.filter(function(e){return LL[e[0]]});
-  var pts=on.map(function(e){return px(LL[e[0]][0],LL[e[0]][1])}),boxes=[];
-  pts.forEach(function(c){boxes.push([c[0]-7,c[1]-7,c[0]+7,c[1]+7])});
-  function hit(bx){for(var i=0;i<boxes.length;i++){var q=boxes[i];if(bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1])return true}return false}
-  REF.forEach(function(r){var c=px(r[1],r[2]);if(pts.some(function(q){return Math.abs(q[0]-c[0])<22&&Math.abs(q[1]-c[1])<22}))return;
-    o+='<circle class="rd" cx="'+c[0]+'" cy="'+c[1]+'" r="1.6"/><text class="gl" x="'+(c[0]+4)+'" y="'+(c[1]-3)+'">'+r[0]+'</text>';boxes.push([c[0],c[1]-12,c[0]+r[0].length*9+4,c[1]])});
-  on.forEach(function(e,i){var x=pts[i][0],y=pts[i][1],r=5,w=e[1].length*11+2,lab='';
-    if(mper!=='all'){var cand=[[x+9,y+4,'start'],[x-9,y+4,'end'],[x,y-10,'middle'],[x,y+18,'middle'],[x+9,y-8,'start'],[x+9,y+16,'start'],[x-9,y-8,'end'],[x-9,y+16,'end'],[x,y-22,'middle'],[x,y+30,'middle']],pick=cand[0];
-      for(var j=0;j<cand.length;j++){var c=cand[j],x0=c[2]==='start'?c[0]:c[2]==='end'?c[0]-w:c[0]-w/2,bx=[x0,c[1]-10,x0+w,c[1]+2];if(x0>0&&x0+w<Wd&&!hit(bx)){pick=c;boxes.push(bx);break}}
-      lab='<text class="ml" x="'+pick[0].toFixed(1)+'" y="'+pick[1].toFixed(1)+'" text-anchor="'+pick[2]+'">'+e[1]+'</text>'}
-    o+='<g class="nd" data-t="e" data-id="'+e[0]+'" tabindex="0" role="button" aria-label="'+e[2]+'"><circle cx="'+x+'" cy="'+y+'" r="12" fill="transparent"/><rect class="evr" x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" transform="rotate(45 '+x+' '+y+')"/>'+lab+'</g>'});
-  svg.innerHTML=o;
-  $('#mlist').innerHTML='<p class="mnote">'+per[1]+'：共 '+evs.length+' 个事件，'+on.length+' 个标在图上。海岸线是示意画法。</p><div class="tl">'+evs.map(function(a){return '<button data-t="e" data-id="'+a[0]+'"><time>'+a[3]+(LL[a[0]]?'':' · 不在图上')+'</time><b>'+a[2]+'</b></button>'}).join('')+'</div>';
-  var wrap=$('.mapwrap');if(wrap&&on.length){var xs=on.map(function(e){return px(LL[e[0]][0],0)[0]}),mid=(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2;wrap.scrollLeft=Math.max(0,mid-wrap.clientWidth/2)}
-}
+// 地图页（时间轴地图）在 js/timemap.js 里
 function go(t,id,nopush){
   if(!MAPS[t]||!ent(t,id))return;
   if(!nopush&&(sel.t!==t||sel.id!==id))hist.push(sel);
@@ -222,7 +197,6 @@ document.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-t][data-id]');
   if(el){if(el.tagName==='A')ev.preventDefault();go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
   var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return}
-  var mb=ev.target.closest('#mf button');if(mb){mper=mb.dataset.p;renderMap();return}
   var fb=ev.target.closest('#pf button');if(fb){pfil=fb.dataset.g;renderLists();return}
   if(!ev.target.closest('.search'))$('#res').classList.remove('on');
 });
