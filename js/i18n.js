@@ -16,6 +16,9 @@ var EN_APPLIED = false;
 function applyEN(){
   if (LANG !== 'en' || typeof TR_EN === 'undefined' || EN_APPLIED) return;
   EN_APPLIED = true;
+  // keep the Chinese career lines: app.js sorts and de-duplicates them by their Chinese dates
+  window.ZH_EXP = { bkx: JSON.parse(JSON.stringify(typeof BKX !== 'undefined' ? BKX : {})), px: {} };
+  if (typeof P !== 'undefined') P.forEach(function(r){ window.ZH_EXP.px[r[0]] = (r[7] || []).slice(); });
   var CJK = /[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/;
   function isRowArr(a){ if (!Array.isArray(a) || !a.length) return false; var seen = {};
     for (var i = 0; i < a.length; i++){ var r = a[i]; if (!Array.isArray(r) || typeof r[0] !== 'string' || !/^[a-z0-9_]+$/.test(r[0]) || seen[r[0]]) return false; seen[r[0]] = 1; } return true; }

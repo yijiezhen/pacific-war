@@ -104,10 +104,11 @@ function rows(title,t,list){
 function anec(o){var a=X[o.t+':'+o.id];return a?tr('<section><h3>轶事</h3><ul class="anec">')+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>':''}
 function mergeExp(o){var a=BKX[o.id];if(!a)return o.x;
   function key(t,head){var m=(head?t.slice(0,16):t).match(/(18[6-9]\d|19\d\d)(?:\.(\d{1,2})| 年 (\d{1,2}) 月)?/);return m?(+m[1])*100+(+(m[2]||m[3]||0)):-1}
+  var Z=window.ZH_EXP,za=(Z&&Z.bkx[o.id])||a,zx=(Z&&Z.px[o.id])||o.x;
   var out=[],last=0,i,front=0;
-  for(i=0;i<o.x.length;i++){var k=key(o.x[i],true),u=k<0;if(u)k=last;last=k;out.push({t:o.x[i],k:k,u:u})}
-  for(i=0;i<a.length;i++){var id=o.id+'#'+i;if(BKD[id]||/^1905 年以少尉候补生/.test(a[i]))continue;
-    var k2=(id in BKH)?BKH[id]:key(a[i],false);if(k2<0)k2=999999;var e={t:a[i],k:k2},pos;
+  for(i=0;i<o.x.length;i++){var k=key(zx[i]||o.x[i],true),u=k<0;if(u)k=last;last=k;out.push({t:o.x[i],k:k,u:u})}
+  for(i=0;i<a.length;i++){var id=o.id+'#'+i;if(BKD[id]||/^1905 年以少尉候补生/.test(za[i]||a[i]))continue;
+    var k2=(id in BKH)?BKH[id]:key(za[i]||a[i],false);if(k2<0)k2=999999;var e={t:a[i],k:k2},pos;
     if(k2===0){pos=front++}else{pos=front;for(var j=0;j<out.length;j++){if(!out[j].u&&out[j].k<=k2)pos=Math.max(pos,j+1)}}
     out.splice(pos,0,e)}
   return out.map(function(e){return e.t})}
