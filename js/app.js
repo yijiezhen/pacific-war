@@ -133,6 +133,8 @@ function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h
 function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
 function baBlock(a,id){return tr('<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>')+(typeof BM!=='undefined'&&BM[id]?'<div class="bm" data-bm="'+id+'"></div>':'')+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec(tr('结果'),d.r)+sec(tr('影响'),d.c):''}
+// 小测验见 js/quiz.js
+function quiz(o,l){return typeof QUIZ!=='undefined'?QUIZ.html({o:o,l:l,PM:PM,EM:EM,SM:SM,P:P,E:E,S:S,rel:rel}):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(sel.t==='p'){
@@ -142,6 +144,7 @@ function renderDetail(){
     if(Q[o.id])h+=tr('<section><h3>言论</h3><div class="qs">')+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
     if(typeof EV!=='undefined'&&EV[o.id])h+=sec(tr('评价'),EV[o.id]);
     h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
+    h+=quiz(o,l);
     h+=rows(tr('相关事件'),'e',l.e)+rows(tr('相关舰船'),'s',l.s)+rows(tr('相关部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);
     h+=rows(tr('相关人物'),'p',rel[o.id].slice().sort(function(a,b){return gi(a.o)-gi(b.o)}).map(function(r){return {id:r.o,note:r.l}}));
   }else if(sel.t==='e'){
@@ -152,6 +155,7 @@ function renderDetail(){
     else if(C[o.id])h+=tr('<section><h3>经过</h3><ol class="steps">')+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
     h+=evAfter(o);
     h+=anec(o);
+    h+=quiz(o,l);
     h+=rows(tr('相关人物'),'p',l.p)+rows(tr('参战舰船'),'s',l.s)+rows(tr('参战部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);
   }else if(sel.t==='s'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+tr(' 年服役</span></div></div>');
