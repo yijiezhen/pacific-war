@@ -310,3 +310,33 @@ path.st-bar.st-j{fill:var(--stj)} path.st-bar.st-a{fill:var(--sta)}
 .otdk.p{border-radius:50%;background:var(--jn)}
 .otdk.s{width:14px;height:7px;border-radius:4px;background:var(--muted)}
 .otdmore{margin-top:2px;padding:6px 2px;font-size:13px;color:var(--accent)}
+/* 舰船页：沉船地图（js/wrecks.js） */
+.wreck{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:18px}
+.whead h2{margin:0;font-family:var(--display);font-weight:900;font-size:20px}
+.whead p{margin:4px 0 10px;font-size:13px;color:var(--muted);max-width:52em}
+.wreck .chips{margin-bottom:8px}
+.wmap{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#wsvg{display:block;width:100%;aspect-ratio:1.6;height:auto}
+.wpin{stroke:var(--surface);cursor:pointer}
+.wpin.post{fill:var(--surface)}
+.wpin.on{stroke:var(--ink)}
+.wpin:focus{outline:none;stroke:var(--accent)}
+.wlab{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--surface);pointer-events:none}
+.wlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 4px;font-size:12px;color:var(--muted)}
+.dot.hollow{background:var(--surface);border:2px solid var(--muted)}
+#winfo{margin-top:6px}
+.wtip{margin:4px 0;font-size:13px;color:var(--muted)}
+.wrow{padding:8px 0;border-top:1px solid var(--line)}
+.wrow p{margin:2px 0 0;font-size:14px}
+.wtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.wname{font-weight:700;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.wtop time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wfound{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+p.wlost{color:var(--accent);font-size:13px}
+.wall{margin-top:10px}
+.wall summary{cursor:pointer;font-size:14px;color:var(--accent);padding:4px 0}
+.wyr{display:grid;grid-template-columns:3.2em 1fr;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.wyr h4{margin:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:3px}
+.wbtns{display:flex;flex-wrap:wrap;gap:4px 6px}
+.wbtns button{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center}
+.wbtns button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

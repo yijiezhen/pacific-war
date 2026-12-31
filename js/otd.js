@@ -5,14 +5,15 @@
   var box = document.getElementById('otd'); if (!box) return;
   var EN = typeof LANG !== 'undefined' && LANG === 'en';
   var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var SHOW = 4;
+  var SHOW = 4, PG = {};
+  if (typeof P !== 'undefined') P.forEach(function(a){ PG[a[0]] = a[2]; });
   var now = new Date(), cur = new Date(2024, now.getMonth(), now.getDate()); // 2024 是闰年，2 月 29 日也能翻到
   var open = false;
   function key(d){ return ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
   function label(d){ return EN ? d.getDate() + ' ' + MON[d.getMonth()] : (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日'; }
   function isToday(d){ return d.getMonth() === now.getMonth() && d.getDate() === now.getDate(); }
   function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  function ico(r){ return r[5] === 's' ? '<span class="otdk s" aria-hidden="true"></span>' : r[1] === 'p' ? '<span class="otdk p" aria-hidden="true"></span>' : '<span class="dia" aria-hidden="true"></span>'; }
+  function ico(r){ return r[5] === 's' ? '<span class="otdk s" aria-hidden="true"></span>' : r[1] === 'p' ? '<span class="dot ' + (PG[r[2]] || 'jn') + '" aria-hidden="true"></span>' : '<span class="dia" aria-hidden="true"></span>'; }
   function item(r){
     var ago = now.getFullYear() - r[0];
     var role = r[6] ? '<i>' + esc(EN ? r[7] : r[6]) + '</i>' : '';
