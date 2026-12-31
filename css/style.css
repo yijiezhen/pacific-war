@@ -236,3 +236,9 @@ svg text.bm-t{font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-wi
 .bmhide{font-size:12px;color:var(--muted);margin-top:4px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
 .bm.bmoff{position:static}.bm.bmoff .bmmap,.bm.bmoff .bmbar{display:none}
 .ba:has(.bm:not(.bmoff)) details.ph{scroll-margin-top:calc(40vh + 90px)}
+
+/* 语言切换 */
+header{position:relative}
+.langbtn{position:absolute;right:0;top:2px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+.langbtn[hidden]{display:none}
+html[lang="en"] h1{padding-right:56px}

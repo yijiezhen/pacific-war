@@ -2,14 +2,14 @@
 (function(){
 var $=function(s){return document.querySelector(s)};
 var ORDER=['jn','ja','jp','cn','us','al'];
-var NAT={j:['日本','jn'],u:['美国','us'],b:['英国','al'],c:['中国','cn']};
+var NAT={j:[tr('日本'),'jn'],u:[tr('美国'),'us'],b:[tr('英国'),'al'],c:[tr('中国'),'cn']};
 var PM={},EM={},SM={},UM={},rel={},pair={},L={p:{},e:{},s:{},u:{},w:{}};
 function lk(t,id){return L[t][id]||(L[t][id]={p:[],e:[],s:[],u:[],w:[]})}
 function link(t1,i1,t2,i2,note){lk(t1,i1)[t2].push({id:i2,note:note});lk(t2,i2)[t1].push({id:i1,note:note})}
 function sp(s){var i=s.indexOf('|');return i<0?[s,'']:[s.slice(0,i),s.slice(i+1)]}
 P.forEach(function(a){PM[a[0]]={t:'p',id:a[0],n:a[1],g:a[2],y:a[3],r:a[4],b:a[5],c:a[6],x:a[7],col:a[2],sub:a[4]};rel[a[0]]=[]});
 E.forEach(function(a){EM[a[0]]={t:'e',id:a[0],k:a[1],n:a[2],d:a[3],s:a[4],sub:a[3]};a[5].forEach(function(s){var x=sp(s);if(PM[x[0]])link('e',a[0],'p',x[0],x[1])})});
-S.forEach(function(a){SM[a[0]]={t:'s',id:a[0],n:a[1],g:a[2],k:a[3],y:a[4],b:a[5],f:a[6],col:NAT[a[2]][1],sub:a[3]};
+S.forEach(function(a){SM[a[0]]={t:'s',id:a[0],n:a[1],g:a[2],k:a[3],kz:(a.zh||a)[3],y:a[4],b:a[5],f:a[6],col:NAT[a[2]][1],sub:a[3]};
   a[7].forEach(function(s){var x=sp(s);if(EM[x[0]])link('s',a[0],'e',x[0],x[1])});a[8].forEach(function(s){var x=sp(s);if(PM[x[0]])link('s',a[0],'p',x[0],x[1])})});
 U.forEach(function(a){UM[a[0]]={t:'u',id:a[0],n:a[1],g:a[2],k:a[3],b:a[4],col:a[2],sub:a[3]};
   a[5].forEach(function(s){var x=sp(s);if(EM[x[0]])link('u',a[0],'e',x[0],x[1])});a[6].forEach(function(s){var x=sp(s);if(PM[x[0]])link('u',a[0],'p',x[0],x[1])})});
@@ -49,9 +49,10 @@ function renderGraph(){
   svg.innerHTML=o;
 }
 function node(o,x,y,r,fs,c){
-  var xs=x.toFixed(1),ys=y.toFixed(1),shape,ly,label=o.t==='e'?o.k:o.n;
-  if(label.length>8&&!c)label=label.slice(0,7)+'…';
-  if(o.t==='p'){shape='<circle cx="'+xs+'" cy="'+ys+'" r="'+r+'" style="fill:var(--'+o.col+')"/><text class="ini" x="'+xs+'" y="'+(y+r*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+Math.round(r*0.95)+'">'+o.n.charAt(0)+'</text>';ly=y+r+fs+1}
+  var xs=x.toFixed(1),ys=y.toFixed(1),shape,ly,label=o.t==='e'?o.k:o.n,en=typeof LANG!=='undefined'&&LANG==='en',sur=o.n;
+  if(en&&o.t==='p'){var w=o.n.split(' ');sur=o.g==='cn'?w[0]:w[0]==='Prince'&&w.length>1?w[1]:w[w.length-1];if(label.length>14&&!c)label=sur}
+  if(en){if(label.length>15&&!c)label=label.slice(0,14)+'…'}else if(label.length>8&&!c)label=label.slice(0,7)+'…';
+  if(o.t==='p'){shape='<circle cx="'+xs+'" cy="'+ys+'" r="'+r+'" style="fill:var(--'+o.col+')"/><text class="ini" x="'+xs+'" y="'+(y+r*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+Math.round(r*0.95)+'">'+sur.charAt(0)+'</text>';ly=y+r+fs+1}
   else if(o.t==='e'){shape='<rect class="evr" x="'+(x-r).toFixed(1)+'" y="'+(y-r).toFixed(1)+'" width="'+2*r+'" height="'+2*r+'" transform="rotate(45 '+xs+' '+ys+')"/>';ly=y+r*1.42+fs+1}
   else if(o.t==='s'){shape='<rect x="'+(x-r*1.7).toFixed(1)+'" y="'+(y-r*0.75).toFixed(1)+'" width="'+(r*3.4).toFixed(1)+'" height="'+(r*1.5).toFixed(1)+'" rx="'+(r*0.75).toFixed(1)+'" style="fill:var(--'+o.col+')"/>';ly=y+r*0.75+fs+2}
   else if(o.t==='w'){shape='<polygon points="'+xs+','+(y-r*1.15).toFixed(1)+' '+(x+r*1.1).toFixed(1)+','+(y+r*0.85).toFixed(1)+' '+(x-r*1.1).toFixed(1)+','+(y+r*0.85).toFixed(1)+'" style="fill:var(--'+o.col+')"/>';ly=y+r*0.85+fs+2}
@@ -83,24 +84,24 @@ cipher:'<rect x="12" y="14" width="76" height="52" rx="5" fill="none" stroke="cu
 bomb:'<path d="M50 78q-16-10-16-34q0-18 16-26q16 8 16 26q0 24-16 34z"/><path d="M38 20l-6-14h36l-6 14z"/><rect x="47" y="4" width="6" height="14" fill="var(--surface)"/>'
 };
 var WKIND={zero:'single',kate:'single',val:'single',shiden:'single',ohka:'single',wildcat:'single',hellcat:'single',corsair:'single',dauntless:'single',avenger:'single',p40:'single',betty:'twin',b25:'twin',b17:'four',b29:'four',p38:'p38',emily:'boat',kaiten:'torpedo',longlance:'torpedo',type91:'torpedo',mk14:'torpedo',chiha:'tank',lvt:'craft',higgins:'craft',radar:'radar',vt:'shell',flame:'flame',garand:'rifle',purple:'cipher',codetalker:'cipher',abomb:'bomb'};
-function shipKind(o){return /航空母舰/.test(o.k)?'carrier':/战列|铁甲|海防/.test(o.k)?'battleship':/巡/.test(o.k)?'cruiser':/潜水/.test(o.k)?'submarine':'destroyer'}
+function shipKind(o){var k=o.kz||o.k;return /航空母舰/.test(k)?'carrier':/战列|铁甲|海防/.test(k)?'battleship':/巡/.test(k)?'cruiser':/潜水/.test(k)?'submarine':'destroyer'}
 function artSvg(o){
   if(o.t==='s')return '<svg viewBox="0 0 200 60" fill="currentColor" aria-hidden="true">'+SHIPART[shipKind(o)]+'</svg>';
   if(o.t==='w'){var k=WKIND[o.id];return k?'<svg viewBox="0 0 100 80" fill="currentColor" aria-hidden="true">'+WART[k]+'</svg>':''}
   return '';
 }
-function artBlock(o){var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?'舰种示意图，不是该舰的照片':'类别示意图，不是实物照片')+'</figcaption></figure>':''}
+function artBlock(o){var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?tr('舰种示意图，不是该舰的照片'):tr('类别示意图，不是实物照片'))+'</figcaption></figure>':''}
 function locBlock(id){
   var c=LL[id];if(!c)return '';
   var q=px(c[0],c[1]),w=44*MP.k,h=28*MP.k;
-  return '<figure class="art loc"><svg viewBox="'+(q[0]-w/2).toFixed(1)+' '+(q[1]-h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'" aria-hidden="true"><rect class="tm-sea" x="-200" y="-200" width="1400" height="1000"/><use href="#tmLand" class="tm-land"/><use href="#tmLand" class="tm-coast" stroke-width="0.8"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".5"/><rect class="evr" x="'+(q[0]-7)+'" y="'+(q[1]-7)+'" width="14" height="14" transform="rotate(45 '+q[0]+' '+q[1]+')"/></svg><figcaption>位置示意</figcaption></figure>';
+  return '<figure class="art loc"><svg viewBox="'+(q[0]-w/2).toFixed(1)+' '+(q[1]-h/2).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'" aria-hidden="true"><rect class="tm-sea" x="-200" y="-200" width="1400" height="1000"/><use href="#tmLand" class="tm-land"/><use href="#tmLand" class="tm-coast" stroke-width="0.8"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="20" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".5"/><rect class="evr" x="'+(q[0]-7)+'" y="'+(q[1]-7)+'" width="14" height="14" transform="rotate(45 '+q[0]+' '+q[1]+tr(')"/></svg><figcaption>位置示意</figcaption></figure>');
 }
 function rows(title,t,list){
   if(!list.length)return '';
   return '<section><h3>'+title+' '+list.length+'</h3><div class="rows">'+list.map(function(x){var o=ent(t,x.id);
     return '<button data-t="'+t+'" data-id="'+o.id+'">'+icon(o)+'<span><b>'+o.n+'</b><i>'+o.sub+'</i></span>'+(x.note?'<span class="l">'+x.note+'</span>':'')+'</button>'}).join('')+'</div></section>';
 }
-function anec(o){var a=X[o.t+':'+o.id];return a?'<section><h3>轶事</h3><ul class="anec">'+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>':''}
+function anec(o){var a=X[o.t+':'+o.id];return a?tr('<section><h3>轶事</h3><ul class="anec">')+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></section>':''}
 function mergeExp(o){var a=BKX[o.id];if(!a)return o.x;
   function key(t,head){var m=(head?t.slice(0,16):t).match(/(18[6-9]\d|19\d\d)(?:\.(\d{1,2})| 年 (\d{1,2}) 月)?/);return m?(+m[1])*100+(+(m[2]||m[3]||0)):-1}
   var out=[],last=0,i,front=0;
@@ -114,50 +115,50 @@ function sec(t,body){return body?'<section><h3>'+t+'</h3><p>'+body+'</p></sectio
 // 事件要览：地点、交战各方（指挥、兵力、损失）、结果、影响，见 js/data/event_details.js
 function kv(rows){rows=rows.filter(function(r){return r[1]});return rows.length?'<dl class="kv">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>':''}
 function evBrief(o){var d=typeof ED!=='undefined'&&ED[o.id];if(!d)return '';
-  var h=kv([['地点',d.p],['参与',d.w]]);
-  if(d.s)h+='<div class="sides">'+d.s.map(function(x){return '<div class="side"><b>'+x[0]+'</b>'+kv([['指挥',x[1]],['兵力',x[2]],['损失',x[3]]])+'</div>'}).join('')+'</div>';
-  return h?'<section><h3>要览</h3>'+h+'</section>':''}
+  var h=kv([[tr('地点'),d.p],[tr('参与'),d.w]]);
+  if(d.s)h+='<div class="sides">'+d.s.map(function(x){return '<div class="side"><b>'+x[0]+'</b>'+kv([[tr('指挥'),x[1]],[tr('兵力'),x[2]],[tr('损失'),x[3]]])+'</div>'}).join('')+'</div>';
+  return h?tr('<section><h3>要览</h3>')+h+'</section>':''}
 // 人物履历要览：出生、学历、军衔与要职、结局，见 js/data/people_details.js
-function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h=kv([['出生',d.b],['学历',d.s],['军衔与要职',d.k],['结局',d.f]]);return h?'<section><h3>履历要览</h3>'+h+'</section>':''}
+function pBrief(o){var d=typeof PD!=='undefined'&&PD[o.id];if(!d)return '';var h=kv([[tr('出生'),d.b],[tr('学历'),d.s],[tr('军衔与要职'),d.k],[tr('结局'),d.f]]);return h?tr('<section><h3>履历要览</h3>')+h+'</section>':''}
 // 部队要览：编成、驻地、历任主官、编制、结局，见 js/data/unit_details.js
-function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([['编成',d.f],['驻地',d.h],['历任主官',d.k],['编制',d.x],['结局',d.e]]);return h?'<section><h3>部队要览</h3>'+h+'</section>':''}
+function uBrief(o){var d=typeof UD!=='undefined'&&UD[o.id];if(!d)return '';var h=kv([[tr('编成'),d.f],[tr('驻地'),d.h],[tr('历任主官'),d.k],[tr('编制'),d.x],[tr('结局'),d.e]]);return h?tr('<section><h3>部队要览</h3>')+h+'</section>':''}
 // 舰船要览：建造、性能、舰长、残骸与纪念，见 js/data/ship_details.js
-function sBrief(o){var d=typeof SD!=='undefined'&&SD[o.id];if(!d)return '';var h=kv([['建造',d.b],['性能',d.d],['舰长',d.k],['残骸与纪念',d.w]]);return h?'<section><h3>舰船要览</h3>'+h+'</section>':''}
+function sBrief(o){var d=typeof SD!=='undefined'&&SD[o.id];if(!d)return '';var h=kv([[tr('建造'),d.b],[tr('性能'),d.d],[tr('舰长'),d.k],[tr('残骸与纪念'),d.w]]);return h?tr('<section><h3>舰船要览</h3>')+h+'</section>':''}
 // 装备要览：研制与服役、性能、产量、使用者、主要战绩、结局与影响，见 js/data/weapon_details.js
-function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h=kv([['研制与服役',d.m],['性能',d.d],['产量',d.n],['使用者',d.u],['主要战绩',d.x],['结局与影响',d.f]]);return h?'<section><h3>装备要览</h3>'+h+'</section>':''}
+function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h=kv([[tr('研制与服役'),d.m],[tr('性能'),d.d],[tr('产量'),d.n],[tr('使用者'),d.u],[tr('主要战绩'),d.x],[tr('结局与影响'),d.f]]);return h?tr('<section><h3>装备要览</h3>')+h+'</section>':''}
 // 详细战斗经过：BA[id] = [[时间, 阶段标题, [段落…]], …]；有 BM[id] 的另在上方画战斗示意图（js/battlemap.js）；段落里可写 {p:id|文字}、{s:id|文字}、{u:id|文字}、{e:id|文字} 链接到条目
 function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
-function baBlock(a,id){return '<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>'+(typeof BM!=='undefined'&&BM[id]?'<div class="bm" data-bm="'+id+'"></div>':'')+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
-function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec('结果',d.r)+sec('影响',d.c):''}
+function baBlock(a,id){return tr('<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>')+(typeof BM!=='undefined'&&BM[id]?'<div class="bm" data-bm="'+id+'"></div>':'')+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
+function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec(tr('结果'),d.r)+sec(tr('影响'),d.c):''}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(sel.t==='p'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
-    h+=sec('简介',[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec('性格',o.c)+anec(o);
-    if(Q[o.id])h+='<section><h3>言论</h3><div class="qs">'+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
-    h+='<section><h3>经历</h3><ol class="exp">'+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
-    h+=rows('相关事件','e',l.e)+rows('相关舰船','s',l.s)+rows('相关部队','u',l.u)+rows('相关装备','w',l.w);
-    h+=rows('相关人物','p',rel[o.id].slice().sort(function(a,b){return gi(a.o)-gi(b.o)}).map(function(r){return {id:r.o,note:r.l}}));
+    h+=sec(tr('简介'),[o.b,M[o.id]].filter(Boolean).join('</p><p>'))+pBrief(o)+sec(tr('性格'),o.c)+anec(o);
+    if(Q[o.id])h+=tr('<section><h3>言论</h3><div class="qs">')+Q[o.id].map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
+    h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
+    h+=rows(tr('相关事件'),'e',l.e)+rows(tr('相关舰船'),'s',l.s)+rows(tr('相关部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);
+    h+=rows(tr('相关人物'),'p',rel[o.id].slice().sort(function(a,b){return gi(a.o)-gi(b.o)}).map(function(r){return {id:r.o,note:r.l}}));
   }else if(sel.t==='e'){
-    h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill evp">事件</span><span>'+o.d+'</span></div></div>';
+    h+='<div><h2>'+o.n+tr('</h2><div class="meta"><span class="pill evp">事件</span><span>')+o.d+'</span></div></div>';
     h+=locBlock(o.id);
-    h+=sec('概要',o.s)+evBrief(o);
+    h+=sec(tr('概要'),o.s)+evBrief(o);
     if(typeof BA!=='undefined'&&BA[o.id])h+=baBlock(BA[o.id],o.id);
-    else if(C[o.id])h+='<section><h3>经过</h3><ol class="steps">'+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
+    else if(C[o.id])h+=tr('<section><h3>经过</h3><ol class="steps">')+C[o.id].map(function(c){return '<li><b>'+c[0]+'</b><span>'+c[1]+'</span></li>'}).join('')+'</ol></section>';
     h+=evAfter(o);
     h+=anec(o);
-    h+=rows('相关人物','p',l.p)+rows('参战舰船','s',l.s)+rows('参战部队','u',l.u)+rows('相关装备','w',l.w);
+    h+=rows(tr('相关人物'),'p',l.p)+rows(tr('参战舰船'),'s',l.s)+rows(tr('参战部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);
   }else if(sel.t==='s'){
-    h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+' 年服役</span></div></div>';
+    h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+tr(' 年服役</span></div></div>');
     h+=artBlock(o);
-    h+=sec('简介',o.b)+sBrief(o)+sec('结局',o.f)+anec(o)+rows('所属部队','u',l.u)+rows('参加的战斗','e',l.e)+rows('相关人物','p',l.p);
+    h+=sec(tr('简介'),o.b)+sBrief(o)+sec(tr('结局'),o.f)+anec(o)+rows(tr('所属部队'),'u',l.u)+rows(tr('参加的战斗'),'e',l.e)+rows(tr('相关人物'),'p',l.p);
   }else if(sel.t==='w'){
-    h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+' 年起</span></div></div>';
+    h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+NAT[o.g][0]+'</span><span>'+o.k+'</span><span>'+o.y+tr(' 年起</span></div></div>');
     h+=artBlock(o);
-    h+=sec('简介',o.b)+wBrief(o)+anec(o)+rows('用在哪些战斗','e',l.e)+rows('相关人物','p',l.p);
+    h+=sec(tr('简介'),o.b)+wBrief(o)+anec(o)+rows(tr('用在哪些战斗'),'e',l.e)+rows(tr('相关人物'),'p',l.p);
   }else{
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+G[o.g]+'</span><span>'+o.k+'</span></div></div>';
-    h+=sec('简介',o.b)+uBrief(o)+anec(o)+rows('参加的战斗','e',l.e)+rows('相关人物','p',l.p)+rows('所属舰只','s',l.s);
+    h+=sec(tr('简介'),o.b)+uBrief(o)+anec(o)+rows(tr('参加的战斗'),'e',l.e)+rows(tr('相关人物'),'p',l.p)+rows(tr('所属舰只'),'s',l.s);
   }
   $('#detail').innerHTML=h;
   if(window.BMAP)BMAP.mount($('#detail'));
@@ -166,18 +167,18 @@ function renderDetail(){
 function card(o){var a=(o.t==='s'||o.t==='w')?artSvg(o):'';return '<button data-t="'+o.t+'" data-id="'+o.id+'" style="border-left-color:var(--'+o.col+')">'+(a?'<span class="mini '+o.t+'art" style="color:var(--'+o.col+')">'+a+'</span>':'')+'<b>'+o.n+'</b><span>'+o.sub+'</span></button>'}
 function grp(title,cls,items){return items.length?'<div class="grp"><h3><span class="dot '+cls+'"></span>'+title+' '+items.length+'</h3><div class="pgrid">'+items.map(card).join('')+'</div></div>':''}
 function renderLists(){
-  $('#legend').innerHTML='<span><span class="dot jn"></span>人物（按阵营着色）</span><span><span class="dia"></span>事件</span><span><span class="shp jn"></span>舰船</span><span><span class="sq ja"></span>部队</span><span><span class="tri us"></span>装备</span>';
-  $('#pf').innerHTML='<button data-g="all" aria-pressed="'+(pfil==='all')+'">全部 '+P.length+'</button>'+ORDER.map(function(g){var c=P.filter(function(a){return a[2]===g}).length;return '<button data-g="'+g+'" aria-pressed="'+(pfil===g)+'">'+G[g]+' '+c+'</button>'}).join('');
+  $('#legend').innerHTML=tr('<span><span class="dot jn"></span>人物（按阵营着色）</span><span><span class="dia"></span>事件</span><span><span class="shp jn"></span>舰船</span><span><span class="sq ja"></span>部队</span><span><span class="tri us"></span>装备</span>');
+  $('#pf').innerHTML='<button data-g="all" aria-pressed="'+(pfil==='all')+tr('">全部 ')+P.length+'</button>'+ORDER.map(function(g){var c=P.filter(function(a){return a[2]===g}).length;return '<button data-g="'+g+'" aria-pressed="'+(pfil===g)+'">'+G[g]+' '+c+'</button>'}).join('');
   $('#plist').innerHTML=ORDER.filter(function(g){return pfil==='all'||pfil===g}).map(function(g){return grp(G[g],g,P.filter(function(a){return a[2]===g}).map(function(a){return PM[a[0]]}))}).join('');
-  $('#elist').innerHTML=E.map(function(a){return '<button data-t="e" data-id="'+a[0]+'"><time>'+a[3]+(typeof BA!=='undefined'&&BA[a[0]]?' · 详细战斗经过':C[a[0]]?' · 有详细经过':'')+'</time><b>'+a[2]+'</b><span>'+a[4]+'</span></button>'}).join('');
+  $('#elist').innerHTML=E.map(function(a){return '<button data-t="e" data-id="'+a[0]+'"><time>'+a[3]+(typeof BA!=='undefined'&&BA[a[0]]?tr(' · 详细战斗经过'):C[a[0]]?tr(' · 有详细经过'):'')+'</time><b>'+a[2]+'</b><span>'+a[4]+'</span></button>'}).join('');
   $('#slist').innerHTML=['j','u','b','c'].map(function(nt){var all=S.filter(function(a){return a[2]===nt}).map(function(a){return SM[a[0]]});
-    var kinds=[['航空母舰',function(o){return /航空母舰/.test(o.k)}],['战列舰、铁甲舰',function(o){return /战列|铁甲|海防/.test(o.k)}],['重巡洋舰',function(o){return /重巡/.test(o.k)}],['轻巡洋舰及早期巡洋舰',function(o){return /轻巡|练习巡|^巡洋舰$/.test(o.k)}],['驱逐舰',function(o){return /驱逐/.test(o.k)&&!/舰级/.test(o.k)}],['驱逐舰各舰级',function(o){return /舰级/.test(o.k)}],['潜艇',function(o){return /潜水/.test(o.k)}]];
+    var kinds=[[tr('航空母舰'),function(o){return /航空母舰/.test(o.kz)}],[tr('战列舰、铁甲舰'),function(o){return /战列|铁甲|海防/.test(o.kz)}],[tr('重巡洋舰'),function(o){return /重巡/.test(o.kz)}],[tr('轻巡洋舰及早期巡洋舰'),function(o){return /轻巡|练习巡|^巡洋舰$/.test(o.kz)}],[tr('驱逐舰'),function(o){return /驱逐/.test(o.kz)&&!/舰级/.test(o.k)}],[tr('驱逐舰各舰级'),function(o){return /舰级/.test(o.kz)}],[tr('潜艇'),function(o){return /潜水/.test(o.kz)}]];
     return kinds.map(function(k){return grp(NAT[nt][0]+' · '+k[0],NAT[nt][1],all.filter(k[1]))}).join('')}).join('');
   $('#ulist').innerHTML=['jn','ja','us','cn','al'].map(function(g){return grp(G[g],g,U.filter(function(a){return a[2]===g}).map(function(a){return UM[a[0]]}))}).join('');
   $('#wlist').innerHTML=['j','u'].map(function(nt){return grp(NAT[nt][0],NAT[nt][1],W.filter(function(a){return a[2]===nt}).map(function(a){return WM[a[0]]}))}).join('');
-  function offs(list){return '<div class="ogrid">'+list.map(function(o){return '<div class="off"><h3>'+o[0]+'</h3><p>'+(o[1]||'1931–1945 历任')+'</p><div class="rows">'+o[2].map(function(r){var q=PM[r[0]],nt=r[2]?'<i>'+r[2]+'</i>':'';
+  function offs(list){return '<div class="ogrid">'+list.map(function(o){return '<div class="off"><h3>'+o[0]+'</h3><p>'+(o[1]||tr('1931–1945 历任'))+'</p><div class="rows">'+o[2].map(function(r){var q=PM[r[0]],nt=r[2]?'<i>'+r[2]+'</i>':'';
     return q?'<button data-t="p" data-id="'+q.id+'"><time>'+r[1]+'</time><span><span class="dot '+q.g+'"></span><b>'+q.n+'</b>'+nt+'</span></button>':'<div><time>'+r[1]+'</time><span class="plain">'+r[0]+nt+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>'}
-  $('#olist').innerHTML='<h2 class="oh">日本</h2>'+offs(O.filter(function(o){return o[3]!=='us'}))+'<h2 class="oh">美国</h2>'+offs(O.filter(function(o){return o[3]==='us'}));
+  $('#olist').innerHTML=tr('<h2 class="oh">日本</h2>')+offs(O.filter(function(o){return o[3]!=='us'}))+tr('<h2 class="oh">美国</h2>')+offs(O.filter(function(o){return o[3]==='us'}));
 }
 var TABS=['graph','people','events','map','ships','weapons','units','offices'];
 function setTab(t){
@@ -196,7 +197,7 @@ function go(t,id,nopush){
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
 }
 document.addEventListener('click',function(ev){
-  var ba=ev.target.closest('.baall');if(ba){var ds=ba.closest('.ba').querySelectorAll('details'),op=ba.textContent==='全部展开';ds.forEach(function(d){d.open=op});ba.textContent=op?'全部收起':'全部展开';return}
+  var ba=ev.target.closest('.baall');if(ba){var ds=ba.closest('.ba').querySelectorAll('details'),op=ba.textContent===tr('全部展开');ds.forEach(function(d){d.open=op});ba.textContent=op?tr('全部收起'):tr('全部展开');return}
   var el=ev.target.closest('[data-t][data-id]');
   if(el){if(el.tagName==='A')ev.preventDefault();go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
   var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return}
@@ -213,7 +214,7 @@ $('#q').addEventListener('input',function(){
   U.forEach(function(a){if(a[1].indexOf(q)>=0)hits.push(UM[a[0]])});
   W.forEach(function(a){if((a[1]+a[3]).indexOf(q)>=0)hits.push(WM[a[0]])});
   E.forEach(function(a){if((a[1]+a[2]).indexOf(q)>=0)hits.push(EM[a[0]])});
-  box.innerHTML=hits.slice(0,24).map(function(o){return '<button data-t="'+o.t+'" data-id="'+o.id+'">'+icon(o)+'<b>'+o.n+'</b><em>'+o.sub+'</em></button>'}).join('')||'<button disabled>没有找到，换个名字试试</button>';
+  box.innerHTML=hits.slice(0,24).map(function(o){return '<button data-t="'+o.t+'" data-id="'+o.id+'">'+icon(o)+'<b>'+o.n+'</b><em>'+o.sub+'</em></button>'}).join('')||tr('<button disabled>没有找到，换个名字试试</button>');
   box.classList.add('on');
 });
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderGraph,120)});

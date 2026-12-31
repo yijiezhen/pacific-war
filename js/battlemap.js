@@ -82,7 +82,7 @@ var BMAP = (function(){
     var m = BM[id], st = stepFor(m, k), b = boxFor(m, st), p0 = P(b[0], b[3]), p1 = P(b[2], b[1]);
     var w = p1[0] - p0[0], h = p1[1] - p0[1], u = w / 26;
     VB = [p0[0], p0[1], p1[0], p1[1]];
-    var o = '<svg class="bmsvg" viewBox="' + f(p0[0]) + ' ' + f(p0[1]) + ' ' + f(w) + ' ' + f(h) + '" style="font-size:' + f(u * 0.95) + 'px" role="img" aria-label="战斗示意图">';
+    var o = '<svg class="bmsvg" viewBox="' + f(p0[0]) + ' ' + f(p0[1]) + ' ' + f(w) + ' ' + f(h) + '" style="font-size:' + f(u * 0.95) + tr('px" role="img" aria-label="战斗示意图">');
     o += '<rect class="bm-sea" x="' + f(p0[0]) + '" y="' + f(p0[1]) + '" width="' + f(w) + '" height="' + f(h) + '"/>';
     var hi = hiLand(b), ls = ' stroke-width="' + f(u * 0.06) + '"';
     o += hi === null ? '<use href="#tmLand" class="bm-land"' + ls + '/>' : (hi ? '<path class="bm-land"' + ls + ' d="' + hi + '"/>' : '');
@@ -108,14 +108,14 @@ var BMAP = (function(){
     var id = box.dataset.bm, k = +box.dataset.k, m = BM[id], ph = BA[id], ks = keys(m), st = stepFor(m, k), i = ks.indexOf(st);
     box.querySelector('.bmmap').innerHTML = svg(id, k);
     var t = st >= 0 ? ph[st] : null;
-    box.querySelector('.bmcap').innerHTML = t ? (t[0] ? '<time>' + t[0] + '</time>' : '') + '<b>' + t[1] + '</b>' + (st !== k ? '<i>（图示为此前阶段）</i>' : '') : '<b>按 ▶ 或展开下面的阶段，看兵力怎样移动</b>';
+    box.querySelector('.bmcap').innerHTML = t ? (t[0] ? '<time>' + t[0] + '</time>' : '') + '<b>' + t[1] + '</b>' + (st !== k ? tr('<i>（图示为此前阶段）</i>') : '') : tr('<b>按 ▶ 或展开下面的阶段，看兵力怎样移动</b>');
     box.querySelector('.bmprev').disabled = i <= 0;
     box.querySelector('.bmnext').disabled = i >= ks.length - 1;
   }
   function mount(root){
     var box = root.querySelector('.bm[data-bm]');
     if (!box) return;
-    box.innerHTML = '<div class="bmmap"></div><div class="bmbar"><button type="button" class="bmprev" aria-label="上一阶段">◀</button><div class="bmcap"></div><button type="button" class="bmnext" aria-label="下一阶段">▶</button></div><button type="button" class="bmhide">收起地图</button>';
+    box.innerHTML = tr('<div class="bmmap"></div><div class="bmbar"><button type="button" class="bmprev" aria-label="上一阶段">◀</button><div class="bmcap"></div><button type="button" class="bmnext" aria-label="下一阶段">▶</button></div><button type="button" class="bmhide">收起地图</button>');
     box.dataset.k = keys(BM[box.dataset.bm])[0] === 0 ? 0 : -1;
     var open = box.parentNode.querySelector('details.ph[open]');
     if (open){ var all = [].slice.call(box.parentNode.querySelectorAll('details.ph')); var oi = all.indexOf(open); if (oi >= 0) box.dataset.k = oi; }
@@ -140,7 +140,7 @@ var BMAP = (function(){
     document.addEventListener('click', function(ev){
       var b = ev.target.closest && ev.target.closest('.bmprev,.bmnext,.bmhide'); if (!b) return;
       var box = b.closest('.bm');
-      if (b.classList.contains('bmhide')){ var hid = box.classList.toggle('bmoff'); b.textContent = hid ? '显示地图' : '收起地图'; return; }
+      if (b.classList.contains('bmhide')){ var hid = box.classList.toggle('bmoff'); b.textContent = hid ? tr('显示地图') : tr('收起地图'); return; }
       go(box, b.classList.contains('bmnext') ? 1 : -1);
     });
   }

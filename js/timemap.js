@@ -21,7 +21,7 @@ var TM = (function(){
 
   // ── 时间：月份编号 = 年 × 12 + (月 − 1) ──
   function mk(s){ var m = String(s).split('.'); return (+m[0]) * 12 + ((+m[1] || 1) - 1); }
-  function mlabel(k){ return Math.floor(k / 12) + ' 年 ' + (k % 12 + 1) + ' 月'; }
+  function mlabel(k){ return typeof LANG !== 'undefined' && LANG === 'en' ? MON_EN[k % 12] + ' ' + Math.floor(k / 12) : Math.floor(k / 12) + ' 年 ' + (k % 12 + 1) + ' 月'; }
   var PH = FP.map(function(p){ return {k: mk(p[0]), t: p[1], d: p[2], c: p[3]}; });
   (function(){ var st = {}; PH.forEach(function(p){
     p.c.split(/\s+/).forEach(function(tok){ if (!tok) return; if (tok.charAt(0) === '-') delete st[tok.slice(1)]; else { var a = tok.split(':'); st[a[0]] = a[1]; } });
@@ -119,12 +119,12 @@ if (typeof document !== 'undefined') (function(){
     built = true;
     var v = $('#v-map');
     v.innerHTML = '<div class="tm">' +
-      '<div class="tmstage"><svg id="map" role="group" aria-label="时间轴地图：日本控制区与战事"></svg>' +
-      '<div class="tmzoom"><button type="button" data-z="in" aria-label="放大">+</button><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="复位">⟲</button></div></div>' +
-      '<div class="tmbar"><button type="button" class="tmplay" aria-label="播放">▶</button><div class="tmdate"><b id="tmmon"></b><span id="tmph"></span></div></div>' +
-      '<div class="tmtrack"><div class="tmticks" id="tmticks"></div><input type="range" id="tmr" min="0" max="1" step="1" aria-label="拖动选择年月"></div>' +
+      tr('<div class="tmstage"><svg id="map" role="group" aria-label="时间轴地图：日本控制区与战事"></svg>') +
+      tr('<div class="tmzoom"><button type="button" data-z="in" aria-label="放大">+</button><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="复位">⟲</button></div></div>') +
+      tr('<div class="tmbar"><button type="button" class="tmplay" aria-label="播放">▶</button><div class="tmdate"><b id="tmmon"></b><span id="tmph"></span></div></div>') +
+      tr('<div class="tmtrack"><div class="tmticks" id="tmticks"></div><input type="range" id="tmr" min="0" max="1" step="1" aria-label="拖动选择年月"></div>') +
       '<div class="chips tmranges" id="tmrng"></div>' +
-      '<div class="tmlegend"><span><i class="sw tm-j"></i>日本本土、殖民地与托管地</span><span><i class="sw tm-o"></i>日军占领区与傀儡政权</span><span><i class="sw tm-a"></i>盟国、保护国或日军进驻</span><span><i class="sw tm-r"></i>日军已撤出或被夺回</span><span><i class="sw tm-new"></i>本阶段新占</span><span><i class="tmdia on"></i>这个月的战事</span><span><i class="tmdia"></i>此前的战事</span></div>' +
+      tr('<div class="tmlegend"><span><i class="sw tm-j"></i>日本本土、殖民地与托管地</span><span><i class="sw tm-o"></i>日军占领区与傀儡政权</span><span><i class="sw tm-a"></i>盟国、保护国或日军进驻</span><span><i class="sw tm-r"></i>日军已撤出或被夺回</span><span><i class="sw tm-new"></i>本阶段新占</span><span><i class="tmdia on"></i>这个月的战事</span><span><i class="tmdia"></i>此前的战事</span></div>') +
       '<div id="tminfo"></div></div>';
     svg = $('#map');
     svg.innerHTML = '<rect class="tm-sea" x="-200" y="-200" width="1400" height="1000"/><use href="#tmLand" class="tm-land"/><g clip-path="url(#tmcLand)" id="tmctl"></g><use href="#tmLand" class="tm-coast" id="tmcoast"/><g id="tmov"></g>';
@@ -199,11 +199,11 @@ if (typeof document !== 'undefined') (function(){
 
   function info(st){
     var ph = TM.PH[st.i], h = '';
-    if (ph) h += '<div class="tmph"><time>' + TM.mlabel(ph.k) + ' 起</time><h3>' + ph.t + '</h3><p>' + ph.d + '</p></div>';
+    if (ph) h += '<div class="tmph"><time>' + TM.mlabel(ph.k) + tr(' 起</time><h3>') + ph.t + '</h3><p>' + ph.d + '</p></div>';
     var now = TM.ALL.filter(function(x){ return x.s <= month && x.en >= month && x.en - x.s < 60; });
-    h += '<section><h3>这个月 ' + now.length + '</h3>';
-    if (now.length) h += '<div class="tl">' + now.map(function(x){ return '<button data-t="e" data-id="' + x.e[0] + '"><time>' + x.e[3] + (LL[x.e[0]] ? '' : ' · 不在图上') + '</time><b>' + x.e[2] + '</b></button>'; }).join('') + '</div>';
-    else h += '<p class="mnote">这个月没有收录的事件。</p>';
+    h += tr('<section><h3>这个月 ') + now.length + '</h3>';
+    if (now.length) h += '<div class="tl">' + now.map(function(x){ return '<button data-t="e" data-id="' + x.e[0] + '"><time>' + x.e[3] + (LL[x.e[0]] ? '' : tr(' · 不在图上')) + '</time><b>' + x.e[2] + '</b></button>'; }).join('') + '</div>';
+    else h += tr('<p class="mnote">这个月没有收录的事件。</p>');
     var nx = TM.ALL.filter(function(x){ return x.s > month && x.s <= range.b; }).sort(function(a, b){ return a.s - b.s; })[0];
     var pv = TM.ALL.filter(function(x){ return x.s < month && x.s >= range.a && x.en < month; }).sort(function(a, b){ return b.s - a.s; })[0];
     h += '<div class="tmnav">' + (pv ? '<button type="button" data-month="' + pv.s + '">← ' + pv.e[1] + '<small>' + TM.mlabel(pv.s) + '</small></button>' : '<span></span>') + (nx ? '<button type="button" data-month="' + nx.s + '">' + nx.e[1] + ' →<small>' + TM.mlabel(nx.s) + '</small></button>' : '') + '</div></section>';
@@ -212,10 +212,10 @@ if (typeof document !== 'undefined') (function(){
 
   // ── 播放 ──
   function toggle(){ if (timer) stop(); else play(); }
-  function stop(){ if (timer){ clearTimeout(timer); timer = null; } var b = $('.tmplay'); if (b){ b.textContent = '▶'; b.setAttribute('aria-label', '播放'); } }
+  function stop(){ if (timer){ clearTimeout(timer); timer = null; } var b = $('.tmplay'); if (b){ b.textContent = '▶'; b.setAttribute('aria-label', tr('播放')); } }
   function play(){
     if (month >= range.b) setMonth(range.a);
-    var b = $('.tmplay'); b.textContent = '❚❚'; b.setAttribute('aria-label', '暂停');
+    var b = $('.tmplay'); b.textContent = '❚❚'; b.setAttribute('aria-label', tr('暂停'));
     (function step(){
       if (month >= range.b){ stop(); return; }
       setMonth(month + 1);
