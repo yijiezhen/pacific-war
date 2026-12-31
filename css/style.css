@@ -171,7 +171,7 @@ svg text.tm-il{fill:var(--muted)}
 @keyframes tmpulse{0%,100%{opacity:.15}50%{opacity:.75}}
 .tm-past .evr{fill:var(--ink);opacity:.4}
 .tmstage{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-svg#map{display:block;width:100%;height:clamp(300px,58vh,560px);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+svg#map{display:block;width:100%;height:auto;aspect-ratio:1.2;max-height:64vh;min-height:280px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 svg#map:active{cursor:grabbing}
 .tmzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
 .tmzoom button{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--line);text-align:center;font-size:18px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
