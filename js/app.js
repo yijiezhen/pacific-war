@@ -145,7 +145,7 @@ function renderDetail(){
     if(qs.length)h+=tr('<section><h3>言论</h3><div class="qs">')+qs.map(function(q){return '<figure><blockquote>'+q[0]+'</blockquote><figcaption>'+q[1]+'</figcaption></figure>'}).join('')+'</div></section>';
     h+=pMore(o);
     if(typeof EV!=='undefined'&&EV[o.id])h+=sec(tr('评价'),EV[o.id]);
-    h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></section>';
+    h+=tr('<section><h3>经历</h3><ol class="exp">')+mergeExp(o).map(function(s){return '<li>'+baRef(s)+'</li>'}).join('')+'</ol></section>';
     h+=rows(tr('相关事件'),'e',l.e)+rows(tr('相关舰船'),'s',l.s)+rows(tr('相关部队'),'u',l.u)+rows(tr('相关装备'),'w',l.w);
     h+=rows(tr('相关人物'),'p',rel[o.id].slice().sort(function(a,b){return gi(a.o)-gi(b.o)}).map(function(r){return {id:r.o,note:r.l}}));
   }else if(sel.t==='e'){
