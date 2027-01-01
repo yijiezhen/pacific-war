@@ -624,6 +624,12 @@ var BKX = {
 
 // 补充经历的时间排序提示 {人物id#序号: yyyymm}
 var BKH = {
+  "yamamoto#6": 194012,
+  "yamamoto#9": 194303,
+  "imamura#6": 194202,
+  "konoe#5": 194012,
+  "nagano#8": 194012,
+  "kido#2": 194412,
   "halsey#10": 194409,
   "kuribayashi#5": 194502,
   "kusaka#0": 0,
