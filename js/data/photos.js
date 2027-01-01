@@ -1,5 +1,5 @@
 // 照片：均来自 Wikimedia Commons，公有领域或自由许可，出处和许可见 CREDITS.md
-// "类型:id": [图片, 宽, 高, 作者, 许可, Commons 文件页]
+// "类型:id": [图片, 宽, 高, 作者, 许可, Commons 文件页]；由 tools/photos/download.py 生成
 var PH = {
   "p:abe": ["img/p/abe.jpg", 320, 453, "Unknown author", "Public domain", "https://commons.wikimedia.org/wiki/File:Nobuyuki_Abe,_genera%C5%82_i_minister_spraw_zagranicznych_Japonii.jpg"],
   "p:abeh": ["img/p/abeh.jpg", 284, 400, "Unknown author", "Public domain", "https://commons.wikimedia.org/wiki/File:HiroakiAbe.jpg"],
