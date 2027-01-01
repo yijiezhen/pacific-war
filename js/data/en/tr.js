@@ -4952,7 +4952,7 @@ var TR_EN = {
 "E.guadal.5.23":"hattori|chief of the operations section",
 "E.guadal.5.24":"sugiyama|chief of the general staff",
 "E.guadal.5.25":"tanakas|fell out with Tojo over shipping",
-"E.guadal.5.3":"nimitz|changed commanders",
+"E.guadal.5.3":"nimitz|visited the island, then changed commanders",
 "E.guadal.5.4":"fletcher|carrier cover",
 "E.guadal.5.5":"kinkaid|carrier task force",
 "E.guadal.5.6":"hyakutake|commander, 17th Army",
