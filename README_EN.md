@@ -39,6 +39,8 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` and visit h
 
 Import the GitHub repo in Vercel (Add New → Project), choose Framework Preset **Other** and deploy; the build command (`node tools/build_site.js`) and output directory (`dist`) are set in `vercel.json`. Every push to the default branch redeploys; other branches get preview URLs.
 
+Visitor counts come from Vercel Web Analytics (`/_vercel/insights/script.js` in `index.html`, no cookies). To see numbers for your own deployment, turn it on in the project's **Analytics** tab; the free Hobby plan includes 50,000 events a month.
+
 ## License
 
 No license chosen yet. Add a `LICENSE` file once decided.

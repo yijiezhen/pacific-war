@@ -100,6 +100,8 @@ python3 -m http.server 8000
 3. Framework Preset 选 **Other**。构建命令和输出目录写在 `vercel.json` 里（`node tools/build_site.js`，输出到 `dist`），不用在界面上填。
 4. 点 Deploy。之后每次推到默认分支都会自动重新部署，其他分支会生成预览链接。
 
+访问统计用 Vercel Web Analytics（`index.html` 里的 `/_vercel/insights/script.js`，不用 cookie）。要在自己的部署上看到数字，在 Vercel 项目的 **Analytics** 页打开它；Hobby 免费方案每月含 5 万次事件。
+
 ## 底图
 
 地图的陆地轮廓来自 [Natural Earth](https://www.naturalearthdata.com/) 1:10m 数据，属于公有领域，经 npm 包 world-atlas（ISC 许可）转成 TopoJSON 后裁剪、简化。需要重新生成时运行 `tools/basemap.sh`；战斗示意图的精细海岸线用同一份数据，由 `tools/basemap_hi.js` 按各图的视野裁出。
