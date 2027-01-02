@@ -81,7 +81,7 @@ function applyStaticEN(){
   var g = q('#g'); if (g) g.setAttribute('aria-label', 'Relationship graph');
   var ab = q('#aboutbtn'); if (ab){ ab.textContent = 'About';  }
   var fl = q('#flink'); if (fl){ fl.textContent = 'About this site';  }
-  var f = q('#ftxt'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading; not excerpts from any book. Some facts were taken from a ten-volume Chinese history of the Pacific War and retold in our own words. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
+  var f = q('#ftxt'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
 }
 
 var UI_EN = {

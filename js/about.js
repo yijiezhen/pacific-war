@@ -15,7 +15,7 @@
       '<li><b>' + c.s + ' ships, ' + c.u + ' units and ' + c.w + ' weapons</b>, plus who held the main Japanese and American posts.</li>' +
       '<li><b>Maps and numbers:</b> a time-slider map of the areas Japan held' + (c.ph ? ' (' + c.ph + ' phases)' : '') + ', a map of shipwrecks, “On this day”, and charts of wartime production and losses.</li></ul>' +
       '<h3>How it was made</h3>' +
-      '<p>It began as a list of names kept while reading a ten-volume Chinese history of the Pacific War, and grew into this site. The entries are summaries written in our own words; no text from any book is reproduced. The research and writing were done with the help of an AI assistant (Claude, by Anthropic), so mistakes are possible.</p>' +
+      '<p>It began as a list of names kept while reading about the Pacific War, and grew into this site. The entries are summaries written in our own words, not excerpts. The research and writing were done with the help of an AI assistant (Claude, by Anthropic), so mistakes are possible.</p>' +
       '<h3>About sources</h3>' +
       '<p>The content is drawn from standard histories and reference works. To keep the pages short, entries do not list sources one by one. Where historians give different figures or details, the text says so. Quotations give the sense in translation, not the exact words. Photos come from Wikimedia Commons and are in the public domain or under free licences, with the author and licence under each picture. The coastlines come from Natural Earth’s public-domain map data.</p>' +
       '<h3>Tips</h3>' +
@@ -29,7 +29,7 @@
       '<li><b>舰船 ' + c.s + ' 艘、部队 ' + c.u + ' 支、装备 ' + c.w + ' 种</b>，还有日美两国主要职位的历任人选。</li>' +
       '<li><b>地图与数字：</b>可拖动时间轴的日本控制区地图' + (c.ph ? '（' + c.ph + ' 个阶段）' : '') + '、沉船地图、“历史上的今天”，以及战时产量和损失的统计图。</li></ul>' +
       '<h3>怎么做的</h3>' +
-      '<p>起初是读十卷本《太平洋战争》时随手做的人物对照表，后来扩展成这个网站。各条目是用自己的话写成的概要，没有摘录任何书的原文。资料整理和撰写借助了 AI 助手（Anthropic 的 Claude），难免有错漏。</p>' +
+      '<p>起初是阅读太平洋战争史时随手做的人物对照表，后来扩展成这个网站。各条目是用自己的话写成的概要，不是摘录。资料整理和撰写借助了 AI 助手（Anthropic 的 Claude），难免有错漏。</p>' +
       '<h3>关于来源</h3>' +
       '<p>内容依据通行的战史著作和参考资料整理。为了让页面简洁，各条目不逐条列出处。史家说法不一的数字和细节，文中会注明。人物言论是译文大意，不是逐字引文。照片来自 Wikimedia Commons，都是公有领域或自由许可，作者和许可写在每张图下面；海岸线底图用的是 Natural Earth 的公有领域数据。</p>' +
       '<h3>使用提示</h3>' +

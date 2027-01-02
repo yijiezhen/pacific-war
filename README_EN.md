@@ -1,8 +1,8 @@
 # Pacific War Atlas (太平洋战争人物图谱)
 
-An interactive companion index for reading the Chinese popular history *The Pacific War* (太平洋战争), covering 1931–1945 plus Meiji-era background. Pick a person, event, ship, weapon or unit to see everything connected to it. The site is bilingual: Chinese by default, with an EN / 中文 button at the top right, or open it with `?lang=en`.
+An interactive companion index for reading about the Pacific War, covering 1931–1945 plus Meiji-era background. Pick a person, event, ship, weapon or unit to see everything connected to it. The site is bilingual: English by default, with a 中文 / EN button at the top right; the Chinese version lives under `/zh`.
 
-Contents: 275 people, 136 events, 107 ships, 116 units, 31 weapons, lists of office holders, a relationship graph, phase-by-phase battle maps for 49 battles, and a time-slider map: drag through 1894–1945 month by month to watch the areas Japan held grow and shrink, the places the Allies took back, and the battles of each month (tap one to open its page). The text is a summary written from standard sources, not excerpts from the book; the book itself is not in this repo.
+Contents: 275 people, 136 events, 107 ships, 116 units, 31 weapons, lists of office holders, a relationship graph, phase-by-phase battle maps for 49 battles, and a time-slider map: drag through 1894–1945 month by month to watch the areas Japan held grow and shrink, the places the Allies took back, and the battles of each month (tap one to open its page). The text is a summary written from standard sources, not excerpts.
 
 ## Layout
 
