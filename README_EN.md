@@ -1,6 +1,6 @@
 # Pacific War Atlas (太平洋战争人物图谱)
 
-An interactive companion index for reading about the Pacific War, covering 1931–1945 plus Meiji-era background. Pick a person, event, ship, weapon or unit to see everything connected to it. The site is bilingual: English by default, with a 中文 / EN button at the top right; the Chinese version lives under `/zh`.
+An interactive companion index for reading about the Pacific War, covering 1931–1945 plus Meiji-era background. Pick a person, event, ship, weapon or unit to see everything connected to it. The site is bilingual: Chinese by default, with an EN / 中文 button at the top right; the English version lives under `/en`.
 
 Contents: 275 people, 136 events, 107 ships, 116 units, 31 weapons, lists of office holders, a relationship graph, phase-by-phase battle maps for 49 battles, and a time-slider map: drag through 1894–1945 month by month to watch the areas Japan held grow and shrink, the places the Allies took back, and the battles of each month (tap one to open its page). The text is a summary written from standard sources, not excerpts.
 
@@ -23,7 +23,7 @@ Coastlines come from [Natural Earth](https://www.naturalearthdata.com/) 1:10m la
 
 ## Page addresses and link previews
 
-Every entry has its own address: people `/p/id`, events `/e/id`, ships `/s/id`, units `/u/id`, weapons `/w/id`, the tabs `/people`, `/events`, `/map`, `/ships`, `/weapons`, `/units`, `/offices`, `/stats`, and `/about`. English is the default; the Chinese version adds `/zh` in front (for example `/zh/p/nimitz`; the Chinese home page is `/zh`). Older `/en/…` addresses redirect to the unprefixed ones. A visitor's language choice is remembered in the browser. The address bar follows clicks and the browser's back button works. The Share link button on each card opens the phone's share sheet or copies the address.
+Every entry has its own address: people `/p/id`, events `/e/id`, ships `/s/id`, units `/u/id`, weapons `/w/id`, the tabs `/people`, `/events`, `/map`, `/ships`, `/weapons`, `/units`, `/offices`, `/stats`, and `/about`. Chinese is the default; the English version adds `/en` in front (for example `/en/p/nimitz`; the English home page is `/en`). Older `/zh/…` addresses redirect to the unprefixed ones. A visitor's language choice is remembered in the browser. The address bar follows clicks and the browser's back button works.
 
 At deploy time `tools/build_site.js` uses `index.html` as a template and writes one HTML file per address (about 1,350 in both languages), each with its own title, summary and preview image (Open Graph and Twitter card tags), so links pasted into Reddit, Discord or X show a preview. People with a photo use it; everything else uses the cover images in `img/og/`. The output goes to `dist/`, which is not committed.
 

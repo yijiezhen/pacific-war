@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pacific War Atlas</title>
+<title>太平洋战争人物图谱</title>
 <!--meta-->
-<meta name="description" content="An interactive atlas of Japan’s wars in Asia and the Pacific, 1894–1945: 275 people, 136 events and 107 ships linked in one graph, 87 battles told phase by phase with maps, and a time-slider map of…">
+<meta name="description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
 <link rel="canonical" href="https://pacific-war.vercel.app/">
-<link rel="alternate" hreflang="zh-CN" href="https://pacific-war.vercel.app/zh">
-<link rel="alternate" hreflang="en" href="https://pacific-war.vercel.app/">
+<link rel="alternate" hreflang="zh-CN" href="https://pacific-war.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://pacific-war.vercel.app/en">
 <link rel="alternate" hreflang="x-default" href="https://pacific-war.vercel.app/">
-<meta property="og:site_name" content="Pacific War Atlas">
+<meta property="og:site_name" content="太平洋战争人物图谱">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pacific War Atlas">
-<meta property="og:description" content="An interactive atlas of Japan’s wars in Asia and the Pacific, 1894–1945: 275 people, 136 events and 107 ships linked in one graph, 87 battles told phase by phase with maps, and a time-slider map of…">
+<meta property="og:title" content="太平洋战争人物图谱">
+<meta property="og:description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
 <meta property="og:url" content="https://pacific-war.vercel.app/">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://pacific-war.vercel.app/img/og/cover-en.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pacific-war.vercel.app/img/og/cover-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Map of the areas Japan held in August 1942, with the title Pacific War Atlas">
+<meta property="og:image:alt" content="1942 年 8 月日本控制区地图，上写“太平洋战争人物图谱”">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pacific War Atlas">
-<meta name="twitter:description" content="An interactive atlas of Japan’s wars in Asia and the Pacific, 1894–1945: 275 people, 136 events and 107 ships linked in one graph, 87 battles told phase by phase with maps, and a time-slider map of…">
-<meta name="twitter:image" content="https://pacific-war.vercel.app/img/og/cover-en.png">
+<meta name="twitter:title" content="太平洋战争人物图谱">
+<meta name="twitter:description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
+<meta name="twitter:image" content="https://pacific-war.vercel.app/img/og/cover-zh.png">
 <meta name="theme-color" content="#16252f">
 <!--/meta-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@
 <section class="view" id="v-stats"></section>
 <section class="view" id="v-about"></section>
 
-<footer><span id="ftxt">内容是依据通行史料整理的概要，方便阅读时对照；人物言论是译文大意，不是逐字引文；个别细节史家说法不一，以专门著作为准。</span> <a href="about" id="flink" data-nav="about">关于本站</a></footer>
+<footer><span id="ftxt">内容是依据通行史料整理的概要，方便阅读时对照；人物言论是译文大意，不是逐字引文；个别细节史家说法不一，以专门著作为准。</span> <a href="about" id="flink" data-nav="about">关于本站</a> · <a href="https://github.com/yijiezhen/pacific-war" id="ghlink" target="_blank" rel="noopener">发现错误或想补充？欢迎在 GitHub 上参与</a></footer>
 </div>
 
 <!-- 第一批：图谱、列表、“历史上的今天”要用的数据。其余（详情、战斗经过、地图、数字）在页面出来后由 js/app.js 按 REST 的顺序载入。 -->
@@ -87,6 +87,7 @@
 <script src="js/data/weapons.js"></script>
 <script src="js/data/offices.js"></script>
 <script src="js/data/onthisday.js"></script>
+<script src="js/data/en/names.js"></script>
 <script>if (LANG === 'en') document.write('<script src="js/data/en/tr_core.js"><\/script>');</script>
 <script>applyEN(EN_CORE);</script>
 <script>
@@ -97,7 +98,7 @@ var REST = {
   en: ['js/data/en/tr_rest.js', 'js/data/en/people_more.js'],
   ui: ['js/timemap.js', 'js/battlemap.js', 'js/charts.js', 'js/wrecks.js']
 };
-applyStaticEN();fixZhLinks();(function(){var b=document.getElementById('langbtn');b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切换到中文':'Switch to English');b.onclick=function(){setLang(LANG==='en'?'zh':'en')};})();
+applyStaticEN();fixLangLinks();(function(){var b=document.getElementById('langbtn');b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切换到中文':'Switch to English');b.onclick=function(){setLang(LANG==='en'?'zh':'en')};})();
 </script>
 <script src="js/about.js"></script>
 <script src="js/app.js"></script>

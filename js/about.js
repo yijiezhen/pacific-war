@@ -18,6 +18,8 @@
       '<p>It began as a list of names kept while reading about the Pacific War, and grew into this site. The entries are summaries written in our own words, not excerpts.</p>' +
       '<h3>About sources</h3>' +
       '<p>The content is drawn from standard histories and reference works. To keep the pages short, entries do not list sources one by one. Where historians give different figures or details, the text says so. Quotations give the sense in translation, not the exact words. Photos come from Wikimedia Commons and are in the public domain or under free licences, with the author and licence under each picture. The coastlines come from Natural Earth’s public-domain map data.</p>' +
+      '<h3>Contribute</h3>' +
+      '<p>Found a mistake, or want to add something? Corrections and additions are welcome on GitHub: open an issue or a pull request at <a href="https://github.com/yijiezhen/pacific-war" target="_blank" rel="noopener">github.com/yijiezhen/pacific-war</a>.</p>' +
       '<h3>Tips</h3>' +
       '<p>Tap any shape in the graph to make it the centre. Every page has its own address, so you can share a link straight to a person or a battle. The button at the top right switches between English and Chinese.</p>'
     :
@@ -32,6 +34,8 @@
       '<p>起初是阅读太平洋战争史时随手做的人物对照表，后来扩展成这个网站。各条目是用自己的话写成的概要，不是摘录。</p>' +
       '<h3>关于来源</h3>' +
       '<p>内容依据通行的战史著作和参考资料整理。为了让页面简洁，各条目不逐条列出处。史家说法不一的数字和细节，文中会注明。人物言论是译文大意，不是逐字引文。照片来自 Wikimedia Commons，都是公有领域或自由许可，作者和许可写在每张图下面；海岸线底图用的是 Natural Earth 的公有领域数据。</p>' +
+      '<h3>参与</h3>' +
+      '<p>发现错误，或者想补充内容、改进网站，欢迎到 GitHub 上提 issue 或 pull request：<a href="https://github.com/yijiezhen/pacific-war" target="_blank" rel="noopener">github.com/yijiezhen/pacific-war</a>。</p>' +
       '<h3>使用提示</h3>' +
       '<p>点图谱里任意一个图形，就以它为中心。每个页面都有自己的地址，可以把某位人物或某场战斗的链接直接分享出去。右上角的按钮切换中英文。</p>';
     el.innerHTML = '<article class="card about">' + h + '</article>';

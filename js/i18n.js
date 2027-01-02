@@ -1,25 +1,25 @@
-// 语言切换：英文为默认，/zh 开头的地址、?lang=zh 或页头的“中文”按钮切换到中文（选择记在 localStorage 的 sitelang）。
+// 语言切换：中文为默认，/en 开头的地址、?lang=en 或页头的 EN 按钮切换到英文（选择记在 localStorage 的 sitelang）。
 // 英文版的数据译文在 js/data/en/tr.js（TR_EN：{数据路径: 译文}；实际载入的是拆分后的 tr_core.js / tr_rest.js），只在英文模式下加载，载入后由 applyEN() 覆盖到各数据变量上；
 // 没有译文的条目仍显示中文。界面文字用 tr('中文') 取英文，对照表在下面的 UI_EN。
-// 语言：路径以 /zh 开头（如 /zh/p/nimitz）时是中文；否则看 ?lang=en|zh，再看 localStorage 里记下的选择（点页头按钮时记下，同一浏览器下次打开不带前缀的地址也按它显示），默认英文。
-// 每个页面的地址见 js/app.js 的路由（/p/id、/e/id、/s/id、/u/id、/w/id、/map、/about 等），中文版在前面加 /zh。
-// 以前的 /en/… 地址由 vercel.json 转到不带前缀的地址。
+// 语言：路径以 /en 开头（如 /en/p/nimitz）时是英文；否则看 ?lang=en|zh，再看 localStorage 里记下的选择（点页头按钮时记下，同一浏览器下次打开不带前缀的地址也按它显示），默认中文。
+// 每个页面的地址见 js/app.js 的路由（/p/id、/e/id、/s/id、/u/id、/w/id、/map、/about 等），英文版在前面加 /en。
+// 曾经用过的 /zh/… 地址由 vercel.json 转到不带前缀的地址。
 var LANG = (function(){
-  var zhPath = /^\/zh(\/|$)/.test(location.pathname);
+  var enPath = /^\/en(\/|$)/.test(location.pathname);
   try {
-    // 打开 /zh 链接显示中文；只有还没选过语言时才记下，免得一个中文链接改掉访客自己选的英文
-    if (zhPath){ if (!localStorage.getItem('sitelang')) localStorage.setItem('sitelang', 'zh'); return 'zh'; }
+    // 打开 /en 链接显示英文；只有还没选过语言时才记下，免得一个英文链接改掉访客自己选的中文
+    if (enPath){ if (!localStorage.getItem('sitelang')) localStorage.setItem('sitelang', 'en'); return 'en'; }
     var q = location.search.match(/[?&]lang=(en|zh)\b/);
     if (q){ localStorage.setItem('sitelang', q[1]); return q[1]; }
-    return localStorage.getItem('sitelang') === 'zh' ? 'zh' : 'en';
-  } catch (e) { return zhPath || /[?&]lang=zh\b/.test(location.search) ? 'zh' : 'en'; }
+    return localStorage.getItem('sitelang') === 'en' ? 'en' : 'zh';
+  } catch (e) { return enPath || /[?&]lang=en\b/.test(location.search) ? 'en' : 'zh'; }
 })();
 function tr(s){ return LANG === 'en' && Object.prototype.hasOwnProperty.call(UI_EN, s) ? UI_EN[s] : s; }
-// 把当前地址换成另一种语言的地址：/p/x ⇄ /zh/p/x，/ ⇄ /zh
-function langPath(l, path){ path = (path || location.pathname).replace(/^\/(en|zh)(?=\/|$)/, '') || '/'; return l === 'zh' ? (path === '/' ? '/zh' : '/zh' + path) : path; }
+// 把当前地址换成另一种语言的地址：/p/x ⇄ /en/p/x，/ ⇄ /en
+function langPath(l, path){ path = (path || location.pathname).replace(/^\/(en|zh)(?=\/|$)/, '') || '/'; return l === 'en' ? (path === '/' ? '/en' : '/en' + path) : path; }
 function setLang(l){ try { localStorage.setItem('sitelang', l); } catch (e) {} location.replace(location.protocol === 'file:' ? location.pathname + '?lang=' + l : langPath(l) + location.hash); }
-// 中文模式下把页头、页脚里“关于”的链接换成 /zh/about
-function fixZhLinks(){ if (LANG !== 'zh' || location.protocol === 'file:') return; ['aboutbtn', 'flink'].forEach(function(id){ var e = document.getElementById(id); if (e) e.href = langPath('zh', '/about'); }); }
+// 页头、页脚里“关于”的链接按当前语言指向 /about 或 /en/about
+function fixLangLinks(){ if (location.protocol === 'file:') return; ['aboutbtn', 'flink'].forEach(function(id){ var e = document.getElementById(id); if (e) e.href = langPath(LANG, '/about'); }); }
 
 // 数据路径与 tools 里的提取脚本一致：顶层是“以 id 开头的行”组成的数组时按 id 取，其余按下标或键名；人物关系 R 用 “a|b”。
 // 为了让手机上首屏快，数据分两批载入（见 index.html）：先载入图谱和列表要用的，页面出来后再载入详情、地图等其余部分。
@@ -82,6 +82,7 @@ function applyStaticEN(){
   var g = q('#g'); if (g) g.setAttribute('aria-label', 'Relationship graph');
   var ab = q('#aboutbtn'); if (ab){ ab.textContent = 'About';  }
   var fl = q('#flink'); if (fl){ fl.textContent = 'About this site';  }
+  var gh = q('#ghlink'); if (gh) gh.textContent = 'Want to help? Corrections and additions welcome on GitHub';
   var f = q('#ftxt'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
 }
 

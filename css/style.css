@@ -343,9 +343,7 @@ p.wlost{color:var(--accent);font-size:13px}
 .wbtns button{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center}
 .wbtns button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* 分享按钮、关于页、载入提示 */
-.card h2+.sharebtn,.sharebtn{align-self:flex-start;margin-top:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:12.5px}
-.sharebtn:hover{color:var(--ink);border-color:var(--ink)}
+/* 关于页、载入提示 */
 .loading{color:var(--muted);font-size:13px;margin:8px 0}
 .about{max-width:44em;gap:6px}
 .about h2{font-family:var(--display);font-size:20px;margin:0 0 4px}

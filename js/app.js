@@ -137,7 +137,6 @@ function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h
 function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
 function baBlock(a,id){return tr('<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>')+(typeof BM!=='undefined'&&BM[id]?'<div class="bm" data-bm="'+id+'"></div>':'')+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec(tr('结果'),d.r)+sec(tr('影响'),d.c):''}
-function shareBtn(){return '<button type="button" class="sharebtn" data-share>'+(LANG==='en'?'Share link':'分享链接')+'</button>'}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
   if(!READY){$('#detail').innerHTML='<div><h2>'+o.n+'</h2></div><p class="loading">'+(LANG==='en'?'Loading…':'正在载入…')+'</p>';$('#back').disabled=!hist.length;return}
@@ -173,7 +172,7 @@ function renderDetail(){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+G[o.g]+'</span><span>'+o.k+'</span></div></div>';
     h+=sec(tr('简介'),o.b)+uBrief(o)+anec(o)+rows(tr('参加的战斗'),'e',l.e)+rows(tr('相关人物'),'p',l.p)+rows(tr('所属舰只'),'s',l.s);
   }
-  $('#detail').innerHTML=h.replace('</h2>','</h2>'+shareBtn());
+  $('#detail').innerHTML=h;
   if(window.BMAP)BMAP.mount($('#detail'));
   $('#back').disabled=!hist.length;
 }
@@ -213,7 +212,7 @@ function go(t,id,nopush,nourl){
   if(!nourl)setUrl(false);
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
 }
-// 地址：每个条目一个地址，/p/人物、/e/事件、/s/舰船、/u/部队、/w/装备；栏目 /people、/map、/about 等；默认英文，中文版前面加 /zh（见 js/i18n.js 的 langPath）。
+// 地址：每个条目一个地址，/p/人物、/e/事件、/s/舰船、/u/部队、/w/装备；栏目 /people、/map、/about 等；默认中文，英文版前面加 /en（见 js/i18n.js 的 langPath）。
 // 部署时 tools/build_site.js 为每个地址生成一个 HTML 文件，带各自的标题、简介和预览图，贴到 Reddit、Discord 等处会显示预览。
 var SITE=LANG==='en'?'Pacific War Atlas':'太平洋战争人物图谱',TABNAME={people:'人物',events:'事件',map:'地图',ships:'舰船',weapons:'装备',units:'部队',offices:'职位',stats:'数字',about:'关于本站'},
   TABNAME_EN={people:'People',events:'Events',map:'Map',ships:'Ships',weapons:'Weapons',units:'Units',offices:'Posts',stats:'Numbers',about:'About'},atRoot=true;
@@ -238,19 +237,10 @@ function route(r){
   else{atRoot=true;setTab('graph');renderDetail()}
 }
 window.addEventListener('popstate',function(){var r=parsePath(location.pathname);route(r);setUrl(true)});
-// 分享：手机上调出系统分享，其他情况复制地址
-function share(btn){
-  var url=location.origin+langPath(LANG,tab==='graph'?'/'+sel.t+'/'+sel.id:curPath()),title=document.title;
-  function done(){var t=btn.textContent;btn.textContent=LANG==='en'?'Link copied':'已复制链接';setTimeout(function(){btn.textContent=t},1800)}
-  if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:title,url:url}).catch(function(){});return}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt(LANG==='en'?'Copy this link':'复制这个地址',url)});return}
-  window.prompt(LANG==='en'?'Copy this link':'复制这个地址',url);
-}
 document.addEventListener('click',function(ev){
   var ba=ev.target.closest('.baall');if(ba){var ds=ba.closest('.ba').querySelectorAll('details'),op=ba.textContent===tr('全部展开');ds.forEach(function(d){d.open=op});ba.textContent=op?tr('全部收起'):tr('全部展开');return}
   var el=ev.target.closest('[data-t][data-id]');
   if(el){if(el.tagName==='A')ev.preventDefault();go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
-  var sh=ev.target.closest('[data-share]');if(sh){share(sh);return}
   var nv=ev.target.closest('[data-nav]');if(nv){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();setTab(nv.dataset.nav);setUrl(false);try{window.scrollTo(0,0)}catch(e){}return}
   var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);setUrl(false);return}
   var fb=ev.target.closest('#pf button');if(fb){pfil=fb.dataset.g;renderLists();return}
@@ -258,15 +248,29 @@ document.addEventListener('click',function(ev){
 });
 document.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){var el=ev.target.closest('svg [data-id]');if(el){ev.preventDefault();go(el.dataset.t,el.dataset.id)}}});
 $('#back').addEventListener('click',function(){var s=hist.pop();if(s)go(s.t,s.id,true)});
+// 搜索：不分大小写，忽略空格和标点；中英文名都能搜（中文版用 js/data/en/names.js 的英文名，英文版用各行保存的中文原文 r.zh）；名字开头匹配的排前面
+function norm(x){return String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\s\-–—_'’‘"“”·・.,，。、:：;；()（）《》〈〉「」『』!！?？]/g,'')}
+var SIDX=null;
+function searchIndex(){
+  if(SIDX)return SIDX;SIDX=[];
+  function add(t,arr,nameIdx,subIdx){arr.forEach(function(a){var o=ent(t,a[0]);if(!o)return;var z=a.zh||a,names=[],subs=[];
+    nameIdx.forEach(function(k){names.push(a[k],z[k])});subIdx.forEach(function(k){subs.push(a[k],z[k])});
+    var en=typeof NAMES_EN!=='undefined'&&NAMES_EN[t+':'+a[0]];if(en)names=names.concat(en);
+    var words=[];names.forEach(function(x){String(x||'').split(/[\s\-–—·・()（）\/]+/).forEach(function(w){w=norm(w);if(w)words.push(w)})});
+    SIDX.push({o:o,n:names.map(norm).filter(Boolean),w:words,s:subs.map(norm).filter(Boolean),r:{p:0,e:1,s:2,u:3,w:4}[t]})})}
+  add('e',E,[1,2],[4]);add('p',P,[1],[4]);add('s',S,[1],[3]);add('u',U,[1],[3]);add('w',W,[1],[3]);
+  return SIDX;
+}
 $('#q').addEventListener('input',function(){
-  var q=this.value.trim(),box=$('#res');if(!q){box.classList.remove('on');return}
+  var q=norm(this.value),box=$('#res');if(!q){box.classList.remove('on');return}
   var hits=[];
-  P.forEach(function(a){if((a[1]+a[4]).indexOf(q)>=0)hits.push(PM[a[0]])});
-  S.forEach(function(a){if((a[1]+a[3]).indexOf(q)>=0)hits.push(SM[a[0]])});
-  U.forEach(function(a){if(a[1].indexOf(q)>=0)hits.push(UM[a[0]])});
-  W.forEach(function(a){if((a[1]+a[3]).indexOf(q)>=0)hits.push(WM[a[0]])});
-  E.forEach(function(a){if((a[1]+a[2]).indexOf(q)>=0)hits.push(EM[a[0]])});
-  box.innerHTML=hits.slice(0,24).map(function(o){return '<button data-t="'+o.t+'" data-id="'+o.id+'">'+icon(o)+'<b>'+o.n+'</b><em>'+o.sub+'</em></button>'}).join('')||tr('<button disabled>没有找到，换个名字试试</button>');
+  searchIndex().forEach(function(x){var sc=9;
+    x.n.forEach(function(n){if(n===q)sc=Math.min(sc,0);else if(n.indexOf(q)===0)sc=Math.min(sc,1);else if(n.indexOf(q)>0)sc=Math.min(sc,2)});
+    if(sc>1&&x.w.some(function(w){return w.indexOf(q)===0}))sc=1;
+    if(sc===9&&q.length>1&&x.s.some(function(n){return n.indexOf(q)>=0}))sc=3;
+    if(sc<9)hits.push([sc,x.r,x.o])});
+  hits.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+  box.innerHTML=hits.slice(0,30).map(function(h){var o=h[2];return '<button data-t="'+o.t+'" data-id="'+o.id+'">'+icon(o)+'<b>'+o.n+'</b><em>'+o.sub+'</em></button>'}).join('')||tr('<button disabled>没有找到，换个名字试试</button>');
   box.classList.add('on');
 });
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderGraph,120)});
