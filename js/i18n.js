@@ -1,13 +1,14 @@
 // 语言切换：英文为默认，/zh 开头的地址、?lang=zh 或页头的“中文”按钮切换到中文（选择记在 localStorage 的 sitelang）。
 // 英文版的数据译文在 js/data/en/tr.js（TR_EN：{数据路径: 译文}；实际载入的是拆分后的 tr_core.js / tr_rest.js），只在英文模式下加载，载入后由 applyEN() 覆盖到各数据变量上；
 // 没有译文的条目仍显示中文。界面文字用 tr('中文') 取英文，对照表在下面的 UI_EN。
-// 语言：路径以 /zh 开头（如 /zh/p/nimitz）时是中文；否则看 ?lang=en|zh，再看 localStorage 里记下的选择，默认英文。
+// 语言：路径以 /zh 开头（如 /zh/p/nimitz）时是中文；否则看 ?lang=en|zh，再看 localStorage 里记下的选择（点页头按钮时记下，同一浏览器下次打开不带前缀的地址也按它显示），默认英文。
 // 每个页面的地址见 js/app.js 的路由（/p/id、/e/id、/s/id、/u/id、/w/id、/map、/about 等），中文版在前面加 /zh。
 // 以前的 /en/… 地址由 vercel.json 转到不带前缀的地址。
 var LANG = (function(){
   var zhPath = /^\/zh(\/|$)/.test(location.pathname);
   try {
-    if (zhPath){ localStorage.setItem('sitelang', 'zh'); return 'zh'; }
+    // 打开 /zh 链接显示中文；只有还没选过语言时才记下，免得一个中文链接改掉访客自己选的英文
+    if (zhPath){ if (!localStorage.getItem('sitelang')) localStorage.setItem('sitelang', 'zh'); return 'zh'; }
     var q = location.search.match(/[?&]lang=(en|zh)\b/);
     if (q){ localStorage.setItem('sitelang', q[1]); return q[1]; }
     return localStorage.getItem('sitelang') === 'zh' ? 'zh' : 'en';
