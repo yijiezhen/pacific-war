@@ -3,6 +3,8 @@
 var $=function(s){return document.querySelector(s)};
 var ORDER=['jn','ja','jp','cn','us','al'];
 var NAT={j:[tr('日本'),'jn'],u:[tr('美国'),'us'],b:[tr('英国'),'al'],c:[tr('中国'),'cn']};
+// 网站根目录：生成的页面用 /js/… 的绝对路径，仓库里的 index.html 用相对路径
+var BASE=(function(){var e=document.querySelector('script[src*="i18n.js"]');return e&&/^\//.test(e.getAttribute('src'))?'/':''})();
 var PM={},EM={},SM={},UM={},rel={},pair={},L={p:{},e:{},s:{},u:{},w:{}};
 function lk(t,id){return L[t][id]||(L[t][id]={p:[],e:[],s:[],u:[],w:[]})}
 function link(t1,i1,t2,i2,note){lk(t1,i1)[t2].push({id:i2,note:note});lk(t2,i2)[t1].push({id:i1,note:note})}
@@ -23,7 +25,7 @@ var eIdx={};E.forEach(function(a,i){eIdx[a[0]]=i});['p','s','u','w'].forEach(fun
 function ent(t,id){return MAPS[t][id]}
 function gi(id){return ORDER.indexOf(PM[id].g)}
 
-var sel={t:'p',id:'yamamoto'},hist=[],pfil='all';
+var sel={t:'p',id:'yamamoto'},hist=[],pfil='all',READY=false;
 
 function icon(o){return o.t==='p'?'<span class="dot '+o.col+'"></span>':o.t==='e'?'<span class="dia"></span>':o.t==='s'?'<span class="shp '+o.col+'"></span>':o.t==='w'?'<span class="tri '+o.col+'"></span>':'<span class="sq '+o.col+'"></span>'}
 
@@ -91,7 +93,7 @@ function artSvg(o){
   return '';
 }
 function photoBlock(o){var p=typeof PH!=='undefined'&&PH[o.t+':'+o.id];if(!p)return '';
-  return '<figure class="photo '+o.t+'ph"><img src="'+p[0]+'" width="'+p[1]+'" height="'+p[2]+'" alt="'+o.n+'" loading="lazy"><figcaption>'+tr('图：')+'<a href="'+p[5]+'" target="_blank" rel="noopener">'+(LANG!=='en'&&p[3]==='Unknown author'?'作者不详':p[3])+'</a> · '+(LANG!=='en'&&/^Public domain$/i.test(p[4])?'公有领域':p[4])+'</figcaption></figure>'}
+  return '<figure class="photo '+o.t+'ph"><img src="'+(/^(https?:)?\//.test(p[0])?p[0]:BASE+p[0])+'" width="'+p[1]+'" height="'+p[2]+'" alt="'+o.n+'" loading="lazy"><figcaption>'+tr('图：')+'<a href="'+p[5]+'" target="_blank" rel="noopener">'+(LANG!=='en'&&p[3]==='Unknown author'?'作者不详':p[3])+'</a> · '+(LANG!=='en'&&/^Public domain$/i.test(p[4])?'公有领域':p[4])+'</figcaption></figure>'}
 function artBlock(o){var ph=photoBlock(o);if(ph)return ph;var a=artSvg(o);return a?'<figure class="art '+o.t+'art" style="color:var(--'+o.col+')">'+a+'<figcaption>'+(o.t==='s'?tr('舰种示意图，不是该舰的照片'):tr('类别示意图，不是实物照片'))+'</figcaption></figure>':''}
 function locBlock(id){
   var c=LL[id];if(!c)return '';
@@ -135,8 +137,10 @@ function wBrief(o){var d=typeof WD!=='undefined'&&WD[o.id];if(!d)return '';var h
 function baRef(t){return t.replace(/\{([pseuw]):([a-z0-9_]+)\|([^}]+)\}/g,function(m,k,id,x){return MAPS[k]&&MAPS[k][id]?'<a class="ref" href="#" data-t="'+k+'" data-id="'+id+'">'+x+'</a>':x})}
 function baBlock(a,id){return tr('<section class="ba"><div class="bahead"><h3>经过</h3><button type="button" class="baall">全部展开</button></div>')+(typeof BM!=='undefined'&&BM[id]?'<div class="bm" data-bm="'+id+'"></div>':'')+a.map(function(x,i){return '<details class="ph"'+(i===0?' open':'')+'><summary>'+(x[0]?'<time>'+x[0]+'</time>':'')+'<b>'+x[1]+'</b></summary>'+x[2].map(function(t){return '<p>'+baRef(t)+'</p>'}).join('')+'</details>'}).join('')+'</section>'}
 function evAfter(o){var d=typeof ED!=='undefined'&&ED[o.id];return d?sec(tr('结果'),d.r)+sec(tr('影响'),d.c):''}
+function shareBtn(){return '<button type="button" class="sharebtn" data-share>'+(LANG==='en'?'Share link':'分享链接')+'</button>'}
 function renderDetail(){
   var h='',o=ent(sel.t,sel.id),l=lk(sel.t,sel.id);
+  if(!READY){$('#detail').innerHTML='<div><h2>'+o.n+'</h2></div><p class="loading">'+(LANG==='en'?'Loading…':'正在载入…')+'</p>';$('#back').disabled=!hist.length;return}
   if(sel.t==='p'){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.g+'">'+G[o.g]+'</span><span>'+o.y+'</span><span>'+o.r+'</span></div></div>';
     h+=photoBlock(o);
@@ -169,7 +173,7 @@ function renderDetail(){
     h+='<div><h2>'+o.n+'</h2><div class="meta"><span class="pill '+o.col+'">'+G[o.g]+'</span><span>'+o.k+'</span></div></div>';
     h+=sec(tr('简介'),o.b)+uBrief(o)+anec(o)+rows(tr('参加的战斗'),'e',l.e)+rows(tr('相关人物'),'p',l.p)+rows(tr('所属舰只'),'s',l.s);
   }
-  $('#detail').innerHTML=h;
+  $('#detail').innerHTML=h.replace('</h2>','</h2>'+shareBtn());
   if(window.BMAP)BMAP.mount($('#detail'));
   $('#back').disabled=!hist.length;
 }
@@ -189,28 +193,66 @@ function renderLists(){
     return q?'<button data-t="p" data-id="'+q.id+'"><time>'+r[1]+'</time><span><span class="dot '+q.g+'"></span><b>'+q.n+'</b>'+nt+'</span></button>':'<div><time>'+r[1]+'</time><span class="plain">'+r[0]+nt+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>'}
   $('#olist').innerHTML=tr('<h2 class="oh">日本</h2>')+offs(O.filter(function(o){return o[3]!=='us'}))+tr('<h2 class="oh">美国</h2>')+offs(O.filter(function(o){return o[3]==='us'}));
 }
-var TABS=['graph','people','events','map','ships','weapons','units','offices','stats'];
+var TABS=['graph','people','events','map','ships','weapons','units','offices','stats','about'],tab='graph';
 function setTab(t){
+  tab=t;
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
   TABS.forEach(function(v){$('#v-'+v).classList.toggle('on',v===t)});
   if(t==='graph')renderGraph();
-  if(t==='map'&&window.renderMap)window.renderMap();
-  if(t==='stats'&&window.renderStats)window.renderStats();
+  if(t==='map'){if(window.renderMap)window.renderMap();else $('#v-map').innerHTML='<p class="loading">'+(LANG==='en'?'Loading the map…':'正在载入地图…')+'</p>'}
+  if(t==='stats'){if(window.renderStats)window.renderStats();else $('#v-stats').innerHTML='<p class="loading">'+(LANG==='en'?'Loading…':'正在载入…')+'</p>'}
+  if(t==='about'&&window.renderAbout)window.renderAbout($('#v-about'));
 }
 var MP={x0:70,x1:210,y0:-21,y1:58,k:6.4};
 function px(lon,lat){return [+((lon-MP.x0)*MP.k).toFixed(1),+((MP.y1-lat)*MP.k).toFixed(1)]}
 // 地图页（时间轴地图）在 js/timemap.js 里
-function go(t,id,nopush){
+function go(t,id,nopush,nourl){
   if(!MAPS[t]||!ent(t,id))return;
   if(!nopush&&(sel.t!==t||sel.id!==id))hist.push(sel);
   sel={t:t,id:id};setTab('graph');renderDetail();
+  if(!nourl)setUrl(false);
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+}
+// 地址：每个条目一个地址，/p/人物、/e/事件、/s/舰船、/u/部队、/w/装备；栏目 /people、/map、/about 等；英文版前面加 /en（见 js/i18n.js 的 langPath）。
+// 部署时 tools/build_site.js 为每个地址生成一个 HTML 文件，带各自的标题、简介和预览图，贴到 Reddit、Discord 等处会显示预览。
+var SITE=LANG==='en'?'Pacific War Atlas':'太平洋战争人物图谱',TABNAME={people:'人物',events:'事件',map:'地图',ships:'舰船',weapons:'装备',units:'部队',offices:'职位',stats:'数字',about:'关于本站'},
+  TABNAME_EN={people:'People',events:'Events',map:'Map',ships:'Ships',weapons:'Weapons',units:'Units',offices:'Posts',stats:'Numbers',about:'About'},atRoot=true;
+function curPath(){return tab==='graph'?(atRoot?'/':'/'+sel.t+'/'+sel.id):'/'+tab}
+function setUrl(replace){
+  if(tab!=='graph'||!replace)atRoot=false;
+  var p=langPath(LANG,curPath());
+  document.title=tab==='graph'?(atRoot?SITE:ent(sel.t,sel.id).n+' · '+SITE):(LANG==='en'?TABNAME_EN:TABNAME)[tab]+' · '+SITE;
+  if(!history.pushState||location.protocol==='file:')return;
+  try{if(replace)history.replaceState({},'',p+location.hash);else if(location.pathname!==p)history.pushState({},'',p)}catch(e){}
+}
+function parsePath(p){
+  var a=(p||'/').replace(/^\/en(?=\/|$)/,'').replace(/\.html$/,'').split('/').filter(Boolean);
+  if(a.length===2&&MAPS[a[0]]&&ent(a[0],a[1]))return {t:a[0],id:a[1]};
+  if(a.length===1&&TABS.indexOf(a[0])>0)return {tab:a[0]};
+  if(a.length===1&&a[0]==='index')return {};
+  return a.length?{bad:1}:{};
+}
+function route(r){
+  if(r.t){atRoot=false;go(r.t,r.id,false,true)}
+  else if(r.tab){setTab(r.tab);try{window.scrollTo(0,0)}catch(e){}}
+  else{atRoot=true;setTab('graph');renderDetail()}
+}
+window.addEventListener('popstate',function(){var r=parsePath(location.pathname);route(r);setUrl(true)});
+// 分享：手机上调出系统分享，其他情况复制地址
+function share(btn){
+  var url=location.origin+langPath(LANG,tab==='graph'?'/'+sel.t+'/'+sel.id:curPath()),title=document.title;
+  function done(){var t=btn.textContent;btn.textContent=LANG==='en'?'Link copied':'已复制链接';setTimeout(function(){btn.textContent=t},1800)}
+  if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:title,url:url}).catch(function(){});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){window.prompt(LANG==='en'?'Copy this link':'复制这个地址',url)});return}
+  window.prompt(LANG==='en'?'Copy this link':'复制这个地址',url);
 }
 document.addEventListener('click',function(ev){
   var ba=ev.target.closest('.baall');if(ba){var ds=ba.closest('.ba').querySelectorAll('details'),op=ba.textContent===tr('全部展开');ds.forEach(function(d){d.open=op});ba.textContent=op?tr('全部收起'):tr('全部展开');return}
   var el=ev.target.closest('[data-t][data-id]');
   if(el){if(el.tagName==='A')ev.preventDefault();go(el.dataset.t,el.dataset.id);$('#res').classList.remove('on');return}
-  var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);return}
+  var sh=ev.target.closest('[data-share]');if(sh){share(sh);return}
+  var nv=ev.target.closest('[data-nav]');if(nv){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();setTab(nv.dataset.nav);setUrl(false);try{window.scrollTo(0,0)}catch(e){}return}
+  var tb=ev.target.closest('.tabs button');if(tb){setTab(tb.dataset.tab);setUrl(false);return}
   var fb=ev.target.closest('#pf button');if(fb){pfil=fb.dataset.g;renderLists();return}
   if(!ev.target.closest('.search'))$('#res').classList.remove('on');
 });
@@ -228,5 +270,22 @@ $('#q').addEventListener('input',function(){
   box.classList.add('on');
 });
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderGraph,120)});
-renderLists();renderGraph();renderDetail();
+// 第二批脚本（见 index.html 的 REST）：并行下载、按顺序执行；全部到齐后补画详情、列表和当前栏目
+function loadAll(list,cb){var n=list.length;if(!n)return cb();list.forEach(function(src){var s=document.createElement('script');s.src=src;s.async=false;s.onload=s.onerror=function(){if(--n===0)cb()};document.body.appendChild(s)})}
+function loadRest(){
+  var R=window.REST||{data:[],en:[],ui:[]};
+  loadAll(R.data.concat(LANG==='en'?R.en:[]),function(){
+    applyEN(EN_REST);
+    loadAll(R.ui,function(){
+      READY=true;renderLists();renderDetail();
+      if(tab==='map'||tab==='stats'||tab==='about')setTab(tab);
+    });
+  });
+}
+var first=parsePath(location.pathname);
+renderLists();
+if(first.t){sel={t:first.t,id:first.id};atRoot=false}
+if(first.tab)setTab(first.tab);else renderGraph();
+renderDetail();setUrl(true);
+loadRest();
 })();

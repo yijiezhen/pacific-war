@@ -1,24 +1,37 @@
-// 语言切换：中文为默认，?lang=en 或页头的 EN 按钮切换到英文（选择记在 localStorage）。
-// 英文版的数据译文在 js/data/en/tr.js（TR_EN：{数据路径: 译文}），只在英文模式下加载，载入后由 applyEN() 覆盖到各数据变量上；
+// 语言切换：中文为默认，/en 开头的地址、?lang=en 或页头的 EN 按钮切换到英文（选择记在 localStorage）。
+// 英文版的数据译文在 js/data/en/tr.js（TR_EN：{数据路径: 译文}；实际载入的是拆分后的 tr_core.js / tr_rest.js），只在英文模式下加载，载入后由 applyEN() 覆盖到各数据变量上；
 // 没有译文的条目仍显示中文。界面文字用 tr('中文') 取英文，对照表在下面的 UI_EN。
+// 语言：路径以 /en 开头（如 /en/p/nimitz）时是英文；否则看 ?lang=en|zh，再看 localStorage 里记下的选择，默认中文。
+// 每个页面的地址见 js/app.js 的路由（/p/id、/e/id、/s/id、/u/id、/w/id、/map、/about 等），英文版在前面加 /en。
 var LANG = (function(){
+  var enPath = /^\/en(\/|$)/.test(location.pathname);
   try {
+    if (enPath){ localStorage.setItem('lang', 'en'); return 'en'; }
     var q = location.search.match(/[?&]lang=(en|zh)\b/);
     if (q){ localStorage.setItem('lang', q[1]); return q[1]; }
     return localStorage.getItem('lang') === 'en' ? 'en' : 'zh';
-  } catch (e) { return /[?&]lang=en\b/.test(location.search) ? 'en' : 'zh'; }
+  } catch (e) { return enPath || /[?&]lang=en\b/.test(location.search) ? 'en' : 'zh'; }
 })();
 function tr(s){ return LANG === 'en' && Object.prototype.hasOwnProperty.call(UI_EN, s) ? UI_EN[s] : s; }
-function setLang(l){ try { localStorage.setItem('lang', l); } catch (e) {} var u = location.pathname + (l === 'en' ? '?lang=en' : '?lang=zh') + location.hash; location.replace(u); }
+// 把当前地址换成另一种语言的地址：/p/x ⇄ /en/p/x，/ ⇄ /en
+function langPath(l, path){ path = (path || location.pathname).replace(/^\/en(?=\/|$)/, '') || '/'; return l === 'en' ? (path === '/' ? '/en' : '/en' + path) : path; }
+function setLang(l){ try { localStorage.setItem('lang', l); } catch (e) {} location.replace(location.protocol === 'file:' ? location.pathname + '?lang=' + l : langPath(l) + (l === 'zh' ? '?lang=zh' : '') + location.hash); }
 
 // 数据路径与 tools 里的提取脚本一致：顶层是“以 id 开头的行”组成的数组时按 id 取，其余按下标或键名；人物关系 R 用 “a|b”。
+// 为了让手机上首屏快，数据分两批载入（见 index.html）：先载入图谱和列表要用的，页面出来后再载入详情、地图等其余部分。
+// 译文也分两个文件：js/data/en/tr_core.js 与 tr_rest.js（由 tools/split_tr.js 从 tr.js 拆出）。applyEN(列表) 只处理列出的、还没处理过的变量。
+var EN_CORE = ['G','P','R','E','S','U','W','O'];
+var EN_REST = ['M','EV','Q','BKX','PD','C','ED','BA','SD','UD','WD','X','REF','FB','FP','ISL','BM'];
+var EN_DONE = {};
 var EN_APPLIED = false;
-function applyEN(){
-  if (LANG !== 'en' || typeof TR_EN === 'undefined' || EN_APPLIED) return;
+function applyEN(list){
+  if (LANG !== 'en' || typeof TR_EN === 'undefined') return;
+  list = list || EN_CORE.concat(EN_REST);
   EN_APPLIED = true;
   // keep the Chinese career lines: app.js sorts and de-duplicates them by their Chinese dates
-  window.ZH_EXP = { bkx: JSON.parse(JSON.stringify(typeof BKX !== 'undefined' ? BKX : {})), px: {} };
-  if (typeof P !== 'undefined') P.forEach(function(r){ window.ZH_EXP.px[r[0]] = (r[7] || []).slice(); });
+  var Z = window.ZH_EXP || (window.ZH_EXP = { bkx: {}, px: {} });
+  if (list.indexOf('BKX') >= 0 && !EN_DONE.BKX && typeof BKX !== 'undefined') Z.bkx = JSON.parse(JSON.stringify(BKX));
+  if (list.indexOf('P') >= 0 && !EN_DONE.P && typeof P !== 'undefined') P.forEach(function(r){ Z.px[r[0]] = (r[7] || []).slice(); });
   var CJK = /[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]/;
   function isRowArr(a){ if (!Array.isArray(a) || !a.length) return false; var seen = {};
     for (var i = 0; i < a.length; i++){ var r = a[i]; if (!Array.isArray(r) || typeof r[0] !== 'string' || !/^[a-z0-9_]+$/.test(r[0]) || seen[r[0]]) return false; seen[r[0]] = 1; } return true; }
@@ -30,8 +43,9 @@ function applyEN(){
     }
     if (x && typeof x === 'object') for (var k in x) (function(k){ rec(x[k], p + '.' + k, function(t){ x[k] = t; }); })(k);
   }
-  ['G','P','M','EV','Q','BKX','PD','R','E','C','ED','BA','S','SD','U','UD','W','WD','O','X','REF','FB','FP','ISL','BM'].forEach(function(g){
-    var v = window[g]; if (!v) return;
+  list.forEach(function(g){
+    var v = window[g]; if (!v || EN_DONE[g]) return;
+    EN_DONE[g] = 1;
     if (g === 'R'){ v.forEach(function(r){ var t = TR_EN['R.' + r[0] + '|' + r[1] + '.2']; if (t !== undefined) r[2] = t; }); return; }
     if (isRowArr(v)){
       v.forEach(function(r){ r.zh = r.slice(); r.forEach(function(y, i){ if (i > 0) rec(y, g + '.' + r[0] + '.' + i, function(t){ r[i] = t; }); }); });
@@ -62,7 +76,9 @@ function applyStaticEN(){
   var b = q('#back'); if (b) b.textContent = '← Back';
   var hi = q('#hint'); if (hi) hi.textContent = 'Tap any shape around the centre to make it the centre';
   var g = q('#g'); if (g) g.setAttribute('aria-label', 'Relationship graph');
-  var f = q('footer'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading; not excerpts from any book. Some facts were taken from a ten-volume Chinese history of the Pacific War and retold in our own words. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
+  var ab = q('#aboutbtn'); if (ab){ ab.textContent = 'About'; if (location.protocol !== 'file:') ab.href = '/en/about'; }
+  var fl = q('#flink'); if (fl){ fl.textContent = 'About this site'; if (location.protocol !== 'file:') fl.href = '/en/about'; }
+  var f = q('#ftxt'); if (f) f.textContent = 'Summaries compiled from standard histories for reference while reading; not excerpts from any book. Some facts were taken from a ten-volume Chinese history of the Pacific War and retold in our own words. Quotations give the sense in translation, not verbatim. Where historians disagree on details, consult the specialist literature.';
 }
 
 var UI_EN = {

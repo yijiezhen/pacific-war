@@ -239,9 +239,11 @@ svg text.bm-t{font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-wi
 
 /* 语言切换 */
 header{position:relative}
-.langbtn{position:absolute;right:0;top:2px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+.hbtns{position:absolute;right:0;top:2px;display:flex;gap:6px}
+.langbtn{display:inline-block;text-decoration:none;line-height:1.5;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
 .langbtn[hidden]{display:none}
-html[lang="en"] h1{padding-right:56px}
+h1{padding-right:112px}
+html[lang="en"] h1{padding-right:128px}
 
 /* photos from Wikimedia Commons */
 .photo{margin:0;text-align:center}
@@ -340,3 +342,14 @@ p.wlost{color:var(--accent);font-size:13px}
 .wbtns{display:flex;flex-wrap:wrap;gap:4px 6px}
 .wbtns button{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center}
 .wbtns button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* 分享按钮、关于页、载入提示 */
+.card h2+.sharebtn,.sharebtn{align-self:flex-start;margin-top:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:12.5px}
+.sharebtn:hover{color:var(--ink);border-color:var(--ink)}
+.loading{color:var(--muted);font-size:13px;margin:8px 0}
+.about{max-width:44em;gap:6px}
+.about h2{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.about h3{margin-top:10px}
+.about p,.about ul{margin:0 0 6px}
+.about ul{padding-left:1.2em}
+.about li{margin:3px 0}

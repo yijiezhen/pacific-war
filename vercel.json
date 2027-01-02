@@ -1,0 +1,17 @@
+{
+  "buildCommand": "node tools/build_site.js",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/:dir(js|css|img)/:path*",
+      "has": [{ "type": "query", "key": "v" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/en/:t(p|e|s|u|w)/:id", "destination": "/en.html" },
+    { "source": "/:t(p|e|s|u|w)/:id", "destination": "/index.html" }
+  ]
+}

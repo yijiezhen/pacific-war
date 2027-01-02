@@ -20,13 +20,16 @@
 ## 目录结构
 
 ```
-index.html            页面骨架
+index.html            页面骨架（也是每个页面的模板，见下面“页面地址与链接预览”）
+vercel.json           部署设置：构建命令、地址规则、缓存头
 css/style.css         样式
 js/app.js             页面逻辑：建立索引，渲染图谱、列表和档案卡
 js/timemap.js         时间轴地图：时间条、播放、缩放、控制区与战事标记
 js/battlemap.js       战斗示意图：按阶段画兵力位置和行动路线
 img/p/, img/s/        人物和舰船照片（缩小到 320 像素宽）
 js/i18n.js            语言切换：界面文字的英文对照 UI_EN，以及把英文译文套到数据上的 applyEN
+js/about.js           “关于本站”页
+img/og/               链接预览图（cover-zh.png、cover-en.png）和网站图标
 js/data/
   groups.js           阵营代码 G
   people.js           人物 P
@@ -51,11 +54,12 @@ js/data/
   battle_maps.js      战斗示意图 BM（按阶段的箭头、部队位置、沉没地点）
   front.js            日本控制区：分界线 FL、区块 FB、阶段 FP、小岛 ISL
   photos.js           照片清单 PH（图片路径、尺寸、作者、许可、Commons 文件页）
-  en/tr.js            全部数据的英文译文 TR_EN（只在英文模式下加载）
-tools/                重新生成底图的脚本，以及 tools/photos/ 下载照片的脚本和照片清单（网站本身不需要）
+  en/tr.js            全部数据的英文译文 TR_EN（总表，改译文改这里）
+  en/tr_core.js, en/tr_rest.js  由 tools/split_tr.js 从 tr.js 拆出，网站实际载入的是这两个
+tools/                build_site.js 部署时生成各页面；split_tr.js 拆分英文译文；重新生成底图的脚本；tools/photos/ 下载照片的脚本和照片清单
 ```
 
-没有构建步骤，也不依赖任何包。数据文件是普通脚本，用全局变量（`var P = [...]`）存放，每条记录占一行，改一条只产生一行 diff。每个文件开头注明了字段顺序。
+网站本身不依赖任何包，部署时只跑一个 Node 脚本（tools/build_site.js，见下）。数据文件是普通脚本，用全局变量（`var P = [...]`）存放，每条记录占一行，改一条只产生一行 diff。每个文件开头注明了字段顺序。
 
 ## 修改数据
 
@@ -65,26 +69,36 @@ tools/                重新生成底图的脚本，以及 tools/photos/ 下载�
 - 写战斗经过：在 `battle_accounts.js` 的 `BA` 里加 `"事件id": [["时间", "阶段标题", ["段落", …]], …]`；段落里可以写 `{p:人物id|文字}`、`{s:舰船id|文字}`、`{u:部队id|文字}`、`{e:事件id|文字}`，页面会显示为链接。
 - 画战斗示意图：在 `battle_maps.js` 的 `BM` 里加一场，阶段序号对应 `battle_accounts.js` 里该战的阶段；图元的写法见文件开头。改了视野范围（宽度小于 8° 的）后，运行 `tools/basemap_hi.js` 重新生成精细海岸线。
 - 舰船、部队、装备里，关联写成 `"id|说明"`，指向事件或人物的 id。
-- 英文译文：`en/tr.js` 里的 `TR_EN` 是“路径: 译文”的对照表，路径写法是 变量.id.字段序号（如 `P.yamamoto.6`、`BA.midway.2.0`），没有 id 的用下标。改了中文内容，记得同时改对应的译文；没有译文的条目在英文版里显示中文原文。界面上的固定文字在 `i18n.js` 的 `UI_EN` 里。
+- 英文译文：`en/tr.js` 里的 `TR_EN`（改完运行 `node tools/split_tr.js`，重新拆出网站载入的两个文件） 是“路径: 译文”的对照表，路径写法是 变量.id.字段序号（如 `P.yamamoto.6`、`BA.midway.2.0`），没有 id 的用下标。改了中文内容，记得同时改对应的译文；没有译文的条目在英文版里显示中文原文。界面上的固定文字在 `i18n.js` 的 `UI_EN` 里。
 - 改控制区：在 `front.js` 的 `FB` 里画区块（经纬度轮廓，只涂其中的陆地，海上可以画宽），再在 `FP` 里加一个阶段，写明哪些区块变成什么类别（`j` 本土与殖民地、`o` 占领区、`a` 盟国或日军进驻、`r` 盟军夺回、`n` 尚未陷落）、哪些移除。中国战场的占领区实际多是城市和交通线，图上做了简化。
+
+## 页面地址与链接预览
+
+每个条目都有自己的地址：人物 `/p/id`、事件 `/e/id`、舰船 `/s/id`、部队 `/u/id`、装备 `/w/id`，栏目 `/people`、`/events`、`/map`、`/ships`、`/weapons`、`/units`、`/offices`、`/stats`，关于页 `/about`；英文版在前面加 `/en`（如 `/en/p/nimitz`，英文首页是 `/en`）。点图谱和列表时地址栏跟着变，浏览器的后退键也能用。档案卡上的“分享链接”在手机上调出系统分享，在电脑上复制地址。
+
+部署时 `tools/build_site.js` 以 `index.html` 为模板，为每个地址生成一个 HTML 文件（中英文共约 1350 个），各带自己的标题、简介和预览图（Open Graph 与 Twitter 卡片标签），贴到 Reddit、Discord、微信、X 等处会显示预览。有照片的人物用照片，其余用 `img/og/` 里的封面图。生成的文件在 `dist/`，不进仓库。网站地址默认取 Vercel 的正式域名，也可以用环境变量 `SITE_URL` 指定。
+
+## 载入顺序
+
+为了让手机上首屏快，数据分两批：`index.html` 里直接载入的是图谱、列表和“历史上的今天”要用的部分（中文约 230 KB、英文约 360 KB，压缩后）；详情、战斗经过、地图、数字等放在 `index.html` 的 `REST` 清单里，页面出来后由 `js/app.js` 在后台载入，到齐后补画档案卡和当前栏目。新增数据文件时，首屏用不到的请加进 `REST`。部署时 js、css 的地址会带上内容哈希（`?v=…`），配合 `vercel.json` 的缓存头，回访时直接用浏览器缓存。
 
 ## 本地运行
 
-直接双击 `index.html` 就能打开。也可以起一个本地服务器：
+直接双击 `index.html` 就能打开（地址栏不会随页面变化）。也可以起一个本地服务器：
 
 ```bash
 python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
+要连 `/p/nimitz` 这类地址一起试，先构建再服务 `dist/`：`node tools/build_site.js && cd dist && python3 -m http.server 8000`（这个简单服务器不认不带 .html 的地址，试 `/p/nimitz.html` 即可）。
+
 ## 部署到 Vercel
 
 1. 把仓库推到 GitHub。
 2. 在 Vercel 里 **Add New → Project**，导入这个仓库。
-3. Framework Preset 选 **Other**，Build Command 留空，Output Directory 留空（即仓库根目录）。
+3. Framework Preset 选 **Other**。构建命令和输出目录写在 `vercel.json` 里（`node tools/build_site.js`，输出到 `dist`），不用在界面上填。
 4. 点 Deploy。之后每次推到默认分支都会自动重新部署，其他分支会生成预览链接。
-
-不需要 `vercel.json`。
 
 ## 底图
 

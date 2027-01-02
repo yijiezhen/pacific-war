@@ -4,16 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>太平洋战争人物图谱</title>
+<!--meta-->
+<meta name="description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
+<link rel="canonical" href="https://pacific-war.vercel.app/">
+<link rel="alternate" hreflang="zh-CN" href="https://pacific-war.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://pacific-war.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://pacific-war.vercel.app/">
+<meta property="og:site_name" content="太平洋战争人物图谱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="太平洋战争人物图谱">
+<meta property="og:description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
+<meta property="og:url" content="https://pacific-war.vercel.app/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pacific-war.vercel.app/img/og/cover-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1942 年 8 月日本控制区地图，上写“太平洋战争人物图谱”">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="太平洋战争人物图谱">
+<meta name="twitter:description" content="1894 至 1945 年日本对外战争与太平洋战争的交互式图谱：275 位人物、136 个事件、107 艘舰船彼此相连，87 场战斗有分阶段经过和兵力示意图，还有可拖动时间轴的控制区地图。">
+<meta name="twitter:image" content="https://pacific-war.vercel.app/img/og/cover-zh.png">
+<meta name="theme-color" content="#16252f">
+<!--/meta-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="icon" href="img/og/icon.png" type="image/png">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <button type="button" id="langbtn" class="langbtn" aria-label="Switch language">EN</button>
+  <div class="hbtns"><a href="about" id="aboutbtn" class="langbtn" data-nav="about">关于</a><button type="button" id="langbtn" class="langbtn" aria-label="Switch language">EN</button></div>
   <h1>太平洋战争人物图谱<small>1931–1945，从九一八到密苏里号。读《太平洋战争》时用的对照索引，另含明治以来的背景：点人物、事件、舰船或部队，看与之相连的人和事</small></h1>
   <div class="search">
     <input id="q" type="search" placeholder="搜索人物、事件、舰船、装备、部队" autocomplete="off" aria-label="搜索人物、事件、舰船、部队">
@@ -49,44 +72,35 @@
 <section class="view" id="v-units"><div id="ulist"></div></section>
 <section class="view" id="v-offices"><div id="olist"></div></section>
 <section class="view" id="v-stats"></section>
+<section class="view" id="v-about"></section>
 
-<footer>内容是依据通行史料整理的概要，方便阅读时对照，并非原书摘录；部分经历与轶事取自十卷本《太平洋战争》，只取事实、另行转述；人物言论是译文大意，不是逐字引文；个别细节史家说法不一，以原书和专门著作为准。</footer>
+<footer><span id="ftxt">内容是依据通行史料整理的概要，方便阅读时对照，并非原书摘录；部分经历与轶事取自十卷本《太平洋战争》，只取事实、另行转述；人物言论是译文大意，不是逐字引文；个别细节史家说法不一，以原书和专门著作为准。</span> <a href="about" id="flink" data-nav="about">关于本站</a></footer>
 </div>
 
+<!-- 第一批：图谱、列表、“历史上的今天”要用的数据。其余（详情、战斗经过、地图、数字）在页面出来后由 js/app.js 按 REST 的顺序载入。 -->
 <script src="js/data/groups.js"></script>
 <script src="js/data/people.js"></script>
-<script src="js/data/people_extra.js"></script>
-<script src="js/data/people_more.js"></script>
-<script src="js/data/people_details.js"></script>
 <script src="js/data/relations.js"></script>
 <script src="js/data/events.js"></script>
-<script src="js/data/event_details.js"></script>
-<script src="js/data/battle_accounts.js"></script>
 <script src="js/data/ships.js"></script>
-<script src="js/data/ship_details.js"></script>
 <script src="js/data/units.js"></script>
-<script src="js/data/unit_details.js"></script>
 <script src="js/data/weapons.js"></script>
-<script src="js/data/weapon_details.js"></script>
 <script src="js/data/offices.js"></script>
-<script src="js/data/anecdotes.js"></script>
-<script src="js/data/map.js"></script>
-<script src="js/data/basemap.js"></script>
-<script src="js/data/front.js"></script>
-<script src="js/data/basemap_hi.js"></script>
-<script src="js/data/battle_maps.js"></script>
-<script src="js/data/photos.js"></script>
-<script src="js/data/stats.js"></script>
 <script src="js/data/onthisday.js"></script>
-<script src="js/data/wrecks.js"></script>
-<script>if (LANG === 'en') document.write('<script src="js/data/en/tr.js"><\/script><script src="js/data/en/people_more.js"><\/script>');</script>
-<script>applyEN();</script>
-<script src="js/timemap.js"></script>
-<script src="js/battlemap.js"></script>
-<script src="js/charts.js"></script>
-<script>applyStaticEN();(function(){var b=document.getElementById('langbtn');b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切换到中文':'Switch to English');b.onclick=function(){setLang(LANG==='en'?'zh':'en')};})();</script>
+<script>if (LANG === 'en') document.write('<script src="js/data/en/tr_core.js"><\/script>');</script>
+<script>applyEN(EN_CORE);</script>
+<script>
+var REST = {
+  data: ['js/data/people_extra.js', 'js/data/people_more.js', 'js/data/people_details.js', 'js/data/anecdotes.js', 'js/data/photos.js',
+    'js/data/event_details.js', 'js/data/battle_accounts.js', 'js/data/ship_details.js', 'js/data/unit_details.js', 'js/data/weapon_details.js',
+    'js/data/map.js', 'js/data/basemap.js', 'js/data/front.js', 'js/data/basemap_hi.js', 'js/data/battle_maps.js', 'js/data/stats.js', 'js/data/wrecks.js'],
+  en: ['js/data/en/tr_rest.js', 'js/data/en/people_more.js'],
+  ui: ['js/timemap.js', 'js/battlemap.js', 'js/charts.js', 'js/wrecks.js']
+};
+applyStaticEN();(function(){var b=document.getElementById('langbtn');b.textContent=LANG==='en'?'中文':'EN';b.setAttribute('aria-label',LANG==='en'?'切换到中文':'Switch to English');b.onclick=function(){setLang(LANG==='en'?'zh':'en')};})();
+</script>
+<script src="js/about.js"></script>
 <script src="js/app.js"></script>
 <script src="js/otd.js"></script>
-<script src="js/wrecks.js"></script>
 </body>
 </html>
