@@ -23,7 +23,7 @@ Coastlines come from [Natural Earth](https://www.naturalearthdata.com/) 1:10m la
 
 ## Page addresses and link previews
 
-Every entry has its own address: people `/p/id`, events `/e/id`, ships `/s/id`, units `/u/id`, weapons `/w/id`, the tabs `/people`, `/events`, `/map`, `/ships`, `/weapons`, `/units`, `/offices`, `/stats`, and `/about`. The English version adds `/en` in front (for example `/en/p/nimitz`; the English home page is `/en`). The address bar follows clicks and the browser's back button works. The Share link button on each card opens the phone's share sheet or copies the address.
+Every entry has its own address: people `/p/id`, events `/e/id`, ships `/s/id`, units `/u/id`, weapons `/w/id`, the tabs `/people`, `/events`, `/map`, `/ships`, `/weapons`, `/units`, `/offices`, `/stats`, and `/about`. English is the default; the Chinese version adds `/zh` in front (for example `/zh/p/nimitz`; the Chinese home page is `/zh`). Older `/en/…` addresses redirect to the unprefixed ones. A visitor's language choice is remembered in the browser. The address bar follows clicks and the browser's back button works. The Share link button on each card opens the phone's share sheet or copies the address.
 
 At deploy time `tools/build_site.js` uses `index.html` as a template and writes one HTML file per address (about 1,350 in both languages), each with its own title, summary and preview image (Open Graph and Twitter card tags), so links pasted into Reddit, Discord or X show a preview. People with a photo use it; everything else uses the cover images in `img/og/`. The output goes to `dist/`, which is not committed.
 

@@ -1,6 +1,6 @@
 // 部署用的构建脚本（Vercel 的 buildCommand，见 vercel.json）：把网站复制到 dist/，并且
 //   1. 为每个页面生成一个 HTML 文件，带各自的标题、简介和预览图（Open Graph / Twitter 卡片），
-//      这样把 /p/nimitz、/e/midway 之类的链接贴到 Reddit、Discord、微信等处会显示预览；英文版在 /en/… 下。
+//      这样把 /p/nimitz、/e/midway 之类的链接贴到 Reddit、Discord、微信等处会显示预览；默认英文，中文版在 /zh/… 下。
 //   2. 给 HTML 里引用的 js、css 加上 ?v=内容哈希，配合 vercel.json 的缓存头，回访时不用再逐个向服务器确认。
 //   3. 重新拆分英文译文（tools/split_tr.js），生成 sitemap.xml 和 robots.txt。
 // 本地试：node tools/build_site.js && npx serve dist   （网站地址可用环境变量 SITE_URL 指定）
@@ -57,7 +57,7 @@ D.U.forEach(function(a){ var id = a[0];
 D.W.forEach(function(a){ var id = a[0];
   add('/w/' + id, { t: a[1], d: a[3] + '，' + a[4] + ' 年起。' + a[5] }, { t: en('W.' + id + '.1', a[1]), d: en('W.' + id + '.3', a[3]) + ', from ' + a[4] + '. ' + en('W.' + id + '.5', a[5]) }, photo('w', id), 'article'); });
 
-function url(lang, p){ return SITE + (lang === 'en' ? (p === '/' ? '/en' : '/en' + p) : p); }
+function url(lang, p){ return SITE + (lang === 'zh' ? (p === '/' ? '/zh' : '/zh' + p) : p); }
 function metaBlock(pg, lang){
   var m = pg[lang], title = /·/.test(m.t) || m.t === NAME[lang] ? m.t : m.t + ' · ' + NAME[lang], img = pg.img, d = cut(m.d, lang);
   var imgUrl = img ? SITE + img.u : SITE + '/img/og/cover-' + lang + '.png';
@@ -66,7 +66,7 @@ function metaBlock(pg, lang){
     '<link rel="canonical" href="' + url(lang, pg.p) + '">',
     '<link rel="alternate" hreflang="zh-CN" href="' + url('zh', pg.p) + '">',
     '<link rel="alternate" hreflang="en" href="' + url('en', pg.p) + '">',
-    '<link rel="alternate" hreflang="x-default" href="' + url('zh', pg.p) + '">',
+    '<link rel="alternate" hreflang="x-default" href="' + url('en', pg.p) + '">',
     '<meta property="og:site_name" content="' + NAME[lang] + '">',
     '<meta property="og:type" content="' + (pg.type === 'profile' ? 'profile' : pg.type) + '">',
     '<meta property="og:title" content="' + esc(m.t) + '">',
@@ -94,7 +94,7 @@ function fill(tpl, pg, lang){
 
 // ── 仓库里的 index.html 写回首页的预览信息 ──
 var tplPath = path.join(ROOT, 'index.html'), tpl = fs.readFileSync(tplPath, 'utf8');
-if (process.argv.indexOf('--write-index') >= 0){ fs.writeFileSync(tplPath, fill(tpl, pages[0], 'zh')); console.log('index.html meta updated'); process.exit(0); }
+if (process.argv.indexOf('--write-index') >= 0){ fs.writeFileSync(tplPath, fill(tpl, pages[0], 'en')); console.log('index.html meta updated'); process.exit(0); }
 
 // ── 复制网站文件 ──
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -114,7 +114,7 @@ tpl = tpl.replace(/(["'])(\/(?:js|css|img)\/[^"'?\s]+\.(?:js|css|png))\1/g, func
 // ── 生成页面 ──
 var n = 0, urls = [];
 pages.forEach(function(pg){ ['zh', 'en'].forEach(function(lang){
-  var rel = lang === 'en' ? (pg.p === '/' ? '/en.html' : '/en' + pg.p + '.html') : (pg.p === '/' ? '/index.html' : pg.p + '.html');
+  var rel = lang === 'zh' ? (pg.p === '/' ? '/zh.html' : '/zh' + pg.p + '.html') : (pg.p === '/' ? '/index.html' : pg.p + '.html');
   var f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, fill(tpl, pg, lang)); n++;
   urls.push(url(lang, pg.p));
 }); });

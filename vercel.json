@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/:path*", "destination": "/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/:dir(js|css|img)/:path*",
@@ -11,7 +15,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/en/:t(p|e|s|u|w)/:id", "destination": "/en.html" },
+    { "source": "/zh/:t(p|e|s|u|w)/:id", "destination": "/zh.html" },
     { "source": "/:t(p|e|s|u|w)/:id", "destination": "/index.html" }
   ]
 }

@@ -74,7 +74,7 @@ tools/                build_site.js 部署时生成各页面；split_tr.js 拆�
 
 ## 页面地址与链接预览
 
-每个条目都有自己的地址：人物 `/p/id`、事件 `/e/id`、舰船 `/s/id`、部队 `/u/id`、装备 `/w/id`，栏目 `/people`、`/events`、`/map`、`/ships`、`/weapons`、`/units`、`/offices`、`/stats`，关于页 `/about`；英文版在前面加 `/en`（如 `/en/p/nimitz`，英文首页是 `/en`）。点图谱和列表时地址栏跟着变，浏览器的后退键也能用。档案卡上的“分享链接”在手机上调出系统分享，在电脑上复制地址。
+每个条目都有自己的地址：人物 `/p/id`、事件 `/e/id`、舰船 `/s/id`、部队 `/u/id`、装备 `/w/id`，栏目 `/people`、`/events`、`/map`、`/ships`、`/weapons`、`/units`、`/offices`、`/stats`，关于页 `/about`。默认是英文，中文版在前面加 `/zh`（如 `/zh/p/nimitz`，中文首页是 `/zh`）；以前的 `/en/…` 地址会转到不带前缀的地址。访客选过的语言记在浏览器里，下次打开不带前缀的地址也按它显示。点图谱和列表时地址栏跟着变，浏览器的后退键也能用。档案卡上的“分享链接”在手机上调出系统分享，在电脑上复制地址。
 
 部署时 `tools/build_site.js` 以 `index.html` 为模板，为每个地址生成一个 HTML 文件（中英文共约 1350 个），各带自己的标题、简介和预览图（Open Graph 与 Twitter 卡片标签），贴到 Reddit、Discord、微信、X 等处会显示预览。有照片的人物用照片，其余用 `img/og/` 里的封面图。生成的文件在 `dist/`，不进仓库。网站地址默认取 Vercel 的正式域名，也可以用环境变量 `SITE_URL` 指定。
 

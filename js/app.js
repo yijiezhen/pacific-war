@@ -213,7 +213,7 @@ function go(t,id,nopush,nourl){
   if(!nourl)setUrl(false);
   try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
 }
-// 地址：每个条目一个地址，/p/人物、/e/事件、/s/舰船、/u/部队、/w/装备；栏目 /people、/map、/about 等；英文版前面加 /en（见 js/i18n.js 的 langPath）。
+// 地址：每个条目一个地址，/p/人物、/e/事件、/s/舰船、/u/部队、/w/装备；栏目 /people、/map、/about 等；默认英文，中文版前面加 /zh（见 js/i18n.js 的 langPath）。
 // 部署时 tools/build_site.js 为每个地址生成一个 HTML 文件，带各自的标题、简介和预览图，贴到 Reddit、Discord 等处会显示预览。
 var SITE=LANG==='en'?'Pacific War Atlas':'太平洋战争人物图谱',TABNAME={people:'人物',events:'事件',map:'地图',ships:'舰船',weapons:'装备',units:'部队',offices:'职位',stats:'数字',about:'关于本站'},
   TABNAME_EN={people:'People',events:'Events',map:'Map',ships:'Ships',weapons:'Weapons',units:'Units',offices:'Posts',stats:'Numbers',about:'About'},atRoot=true;
@@ -226,7 +226,7 @@ function setUrl(replace){
   try{if(replace)history.replaceState({},'',p+location.hash);else if(location.pathname!==p)history.pushState({},'',p)}catch(e){}
 }
 function parsePath(p){
-  var a=(p||'/').replace(/^\/en(?=\/|$)/,'').replace(/\.html$/,'').split('/').filter(Boolean);
+  var a=(p||'/').replace(/^\/(en|zh)(?=\/|$)/,'').replace(/\.html$/,'').split('/').filter(Boolean);
   if(a.length===2&&MAPS[a[0]]&&ent(a[0],a[1]))return {t:a[0],id:a[1]};
   if(a.length===1&&TABS.indexOf(a[0])>0)return {tab:a[0]};
   if(a.length===1&&a[0]==='index')return {};
